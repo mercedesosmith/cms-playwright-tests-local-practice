@@ -1,0 +1,13 @@
+
+# Playwright
+node_modules/
+.env
+/screenshots/
+/videos/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Authentication state files
+auth-*.json
