@@ -4,8 +4,6 @@ test('Tests the autosave feature in pageBuilder',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
-  // Set test timeout to 3 minutes
-  test.setTimeout(180000);
 
   // Go to the home page
   await page.goto(baseURL, { waitUntil: 'networkidle' });

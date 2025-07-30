@@ -21,6 +21,7 @@ export default defineConfig({
   retries: 1,
   workers: 1, //process.env.CI ? 1 : undefined
   reporter: 'html',
+  timeout: 180000, 
   use: {
     headless: false,
     launchOptions: {

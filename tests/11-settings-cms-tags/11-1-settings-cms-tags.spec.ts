@@ -4,9 +4,6 @@ test('Creates new CMS tag, adds to nav item, verifies it is applied and then del
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
-  
-  // Increase timeout to 180 seconds
-  test.setTimeout(180000); 
 
   // Navigate directly to the home page using the baseURL
   await page.goto(baseURL, { waitUntil: 'networkidle' });

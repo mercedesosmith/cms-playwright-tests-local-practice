@@ -4,8 +4,6 @@ test('Verifies Blog function by creating, updating, and deleting',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
-  // Increase timeout to 180 seconds
-  test.setTimeout(180000);
 
   // Navigate directly to the home page using the baseURL
   await page.goto(baseURL, { waitUntil: 'networkidle' });

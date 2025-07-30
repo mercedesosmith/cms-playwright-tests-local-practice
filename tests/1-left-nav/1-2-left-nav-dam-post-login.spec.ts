@@ -10,9 +10,6 @@ test('Verifies Cloudinary login and DAM functionality',
       tag: '@smoke'
   }, async ({ page, baseURL, context }) => {
   
-  // Increase the test timeout to 180 seconds
-  test.setTimeout(180000);
-
   // Navigate directly to the home page using the baseURL
   await page.goto(baseURL, { waitUntil: 'networkidle' });
 

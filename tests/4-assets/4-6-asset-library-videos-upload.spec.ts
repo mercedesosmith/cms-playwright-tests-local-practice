@@ -16,9 +16,6 @@ test('Uploads video to Asset Library and then deletes it',
 //   // Skip the test if the browser is WebKit and the environment is QA, Staging, or Prod
   test.skip(isWebKit && environmentsToSkip.includes(currentEnvironment), 
   `This test is not compatible with WebKit in ${currentEnvironment} environment.`);
-  
-  // Increase timeout to 180 seconds
-  test.setTimeout(180000); 
 
   // Navigate directly to the home page using the baseURL
   await page.goto(baseURL, { waitUntil: 'networkidle' });

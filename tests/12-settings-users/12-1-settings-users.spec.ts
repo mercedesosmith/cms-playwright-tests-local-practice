@@ -35,8 +35,6 @@ test.describe.serial('Settings Users Test', () => {
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
-    // Extend timeout for this test to 3 minutes
-    test.setTimeout(180000);
 
     // ----------- ADMIN USER: Create a new Automation role -----------
     if (!baseURL) {
