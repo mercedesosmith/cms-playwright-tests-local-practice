@@ -1,4 +1,6 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/test-data';
 
 // Special logic to skip upload tests with Webkit (Safari) browser because it fails for image and video upload (works for document upload)
 
@@ -17,20 +19,23 @@ test('Uploads image to Asset Library and then deletes it',
   test.skip(isWebKit && environmentsToSkip.includes(currentEnvironment), 
   `This test is not compatible with WebKit in ${currentEnvironment} environment.`);
   
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
+  // // Navigate directly to the home page using the baseURL
+  // await page.goto(baseURL, { waitUntil: 'networkidle' });
   
-  // Wait for the "Assets" button to be visible
-  await page.getByRole('button', { name: ' assets' }).waitFor({ state: 'visible' });
+  // // Wait for the "Assets" button to be visible
+  // await page.getByRole('button', { name: ' assets' }).waitFor({ state: 'visible' });
 
-  // Click the "Assets" button in the navigation
-  await page.getByRole('button', { name: ' assets' }).click();
+  // // Click the "Assets" button in the navigation
+  // await page.getByRole('button', { name: ' assets' }).click();
 
-  // Wait for the "Images" link to be visible
-  await page.getByRole('link', { name: 'Images' }).waitFor({ state: 'visible' });
+  // // Wait for the "Images" link to be visible
+  // await page.getByRole('link', { name: 'Images' }).waitFor({ state: 'visible' });
 
-  // Click the "Images" link in the assets section
-  await page.getByRole('link', { name: 'Images' }).click();
+  // // Click the "Images" link in the assets section
+  // await page.getByRole('link', { name: 'Images' }).click();
+
+  // Use the helper function to navigate to the Documents section of the Asset Library
+  await navigateToSection(page, baseURL, PAGE_PATHS.ASSET_LIBRARY.IMAGES);
 
   // Click the "Create New" link to create a new image asset
   await page.getByRole('link', { name: 'Create New' }).click();

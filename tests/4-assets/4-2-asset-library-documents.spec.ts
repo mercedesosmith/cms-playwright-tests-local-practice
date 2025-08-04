@@ -1,27 +1,34 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/test-data';
 
 test('Uploads document to asset library then deletes it',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
+  // // ------------------------
+  // // Navigate directly to the home page using the baseURL
+  // await page.goto(baseURL, { waitUntil: 'networkidle' });
   
-  // Wait for the "Assets" button to be visible
-  await page.getByRole('button', { name: ' assets' }).waitFor({ state: 'visible' });
+  // // Wait for the "Assets" button to be visible
+  // await page.getByRole('button', { name: ' assets' }).waitFor({ state: 'visible' });
 
-  // Click the "Assets" button in the navigation
-  await page.getByRole('button', { name: ' assets' }).click();
+  // // Click the "Assets" button in the navigation
+  // await page.getByRole('button', { name: ' assets' }).click();
   
-  // Wait one second
-  await new Promise(resolve => setTimeout(resolve, 1000));
+  // // Wait one second
+  // await new Promise(resolve => setTimeout(resolve, 1000));
 
-  // Wait for the "Documents" link to be visible
-  await page.getByRole('link', { name: 'Documents' }).waitFor({ state: 'visible' });
+  // // Wait for the "Documents" link to be visible
+  // await page.getByRole('link', { name: 'Documents' }).waitFor({ state: 'visible' });
 
-  // Click the "Documents" link in the assets section
-  await page.getByRole('link', { name: 'Documents' }).click();
+  // // Click the "Documents" link in the assets section
+  // await page.getByRole('link', { name: 'Documents' }).click();
+  // // ------------------------
+
+  // Use the helper function to navigate to the Documents section of the Asset Library
+  await navigateToSection(page, baseURL, PAGE_PATHS.ASSET_LIBRARY.DOCUMENTS);
 
   // Click the "Create New" link to create a new document asset
   await page.getByRole('link', { name: 'Create New' }).click();
