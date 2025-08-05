@@ -1,26 +1,18 @@
 import { test, expect } from '../../fixtures/custom-test';
 
-test('Verifies left navigation submenu items',
+test('Verifies submenu items and navigation to Field Builder and Redirects',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
+  // Navigate to Dashboard
   await page.goto(baseURL, { waitUntil: 'networkidle' });
+  await page.getByRole('heading', { name: 'Tasks' }).waitFor({ state: 'visible' });
+  await expect(page.getByRole('heading', { name: 'Tasks' })).toHaveText('Tasks');
 
-  // Wait for the home page to load and the "Tasks" heading to be visible
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-
-  // Verify the "Tasks" text is present
-  await expect(page.locator('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3')).toHaveText('Tasks');
-
-  // Click the "Settings" link in the primary navigation
+  // Verify all items under Settings in the left nav
   await page.locator('css=.item:nth-child(6) > .primaryLabel').click();
-
-  // Verify the "Settings" title is present
   await expect(page.locator('css=.active > .titleSection > h2')).toHaveText('Settings');
-
-  // Verify the items in the "Settings" section
   await expect(page.locator('css=.active > .items > .item:nth-child(1)')).toHaveText('Assets');
   await expect(page.locator('css=.active > .items > .item:nth-child(2)')).toHaveText('Backups');
   await expect(page.locator('xpath=//a[contains(text(),"CMS Tags")]')).toHaveText('CMS Tags');
@@ -41,11 +33,33 @@ test('Verifies left navigation submenu items',
   await expect(page.locator('css=.items:nth-child(2) > .item:nth-child(18)')).toHaveText('Test');
   await expect(page.locator('css=.items:nth-child(2) > .item:nth-child(19)')).toHaveText('Users');
   await expect(page.locator('css=.items:nth-child(2) > .item:nth-child(20)')).toHaveText('Visitors');
-
-  // Click the wrench icon
   await page.locator('css=.fa-wrench').click();
 
-  // Verify the "Tasks" text is present
-  await expect(page.locator('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3')).toHaveText('Tasks');
+  // Verify navigation to Settings > Field Builder > Asset Library - Images
+  await page.getByRole('button', { name: ' settings' }).click();
+  await expect(page.locator('css=.active > .titleSection > h2')).toHaveText('Settings');
+  await page.getByRole('link', { name: 'CMS Tags' }).click();
+  await expect(page.locator('css=h1')).toHaveText('CMS Tags');
+  await expect(page.locator('css=.button_core_create')).toBeVisible();
+  await page.getByRole('button', { name: ' settings' }).click();
+  await page.getByRole('button', { name: 'Field Builder ' }).click();
+  await expect(page.locator('css=.active > .titleSection > h2')).toHaveText('Field Builder');
+  await page.getByRole('link', { name: 'Asset Library - Images' }).click();
+  await expect(page.locator('css=h1')).toHaveText('Fields');
+  await expect(page.locator('css=.button_core_create')).toBeVisible();
+  
+  // Verify navigation to Settings > Sites > Primary > Redirects
+  await page.getByRole('button', { name: ' settings' }).click();
+  await page.getByRole('button', { name: 'Sites ' }).click();
+  await expect(page.locator('css=.active > .titleSection > h2')).toHaveText('Sites');
+  await page.getByRole('button', { name: 'Primary ' }).click();
+  await expect(page.locator('css=.active > .titleSection > h2')).toHaveText('Primary');
+  await page.getByRole('link', { name: 'Redirects' }).click();
+  await expect(page.locator('css=h1')).toHaveText('Redirects');
+  await expect(page.locator('css=.button_core_create')).toBeVisible();
+  
+  // Return to Dashboard
+  await page.getByRole('button', { name: 'home' }).click();
+  await expect(page.getByRole('heading', { name: 'Tasks' })).toBeVisible();
 });
 
