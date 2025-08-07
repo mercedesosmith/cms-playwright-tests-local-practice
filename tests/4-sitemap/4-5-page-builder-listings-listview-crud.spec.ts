@@ -1,32 +1,14 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Adds listings list view widget to pageBuilder',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-
-  // Wait for the home page to load and the "Tasks" heading to be visible
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-
-  // Verify the "Tasks" text is present
-  await expect(page.locator('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3')).toHaveText('Tasks');
-
-  // Click the Sitemap icon
-  await page.getByRole('button', { name: ' sitemap' }).click();
-
-  // Wait for the "Primary" button to be visible before clicking it
-  await page.getByRole('button', { name: 'Primary ' }).waitFor({ state: 'visible' });
-  await page.getByRole('button', { name: 'Primary ' }).click();
-
-  // Wait for the "Main Navigation" link to be visible before clicking it
-  await page.getByRole('link', { name: 'Main Navigation' }).waitFor({ state: 'visible'});
-  await page.getByRole('link', { name: 'Main Navigation' }).click();
-
-  // Verify h1 text
-  await expect(page.locator('xpath=//h1[contains(.,\'Primary: Main Navigation Navigation Section\')]')).toHaveText('Primary: Main Navigation Navigation Section');
+  // Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Main Navigation
+  await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_MAIN);
 
   // Verify the nav item titled with text "QA Automation Test - Do not move" is present
   await expect(page.locator('xpath=//tr[13]/td[2]/div')).toHaveText('QA Automation Test - Do not move');
@@ -75,7 +57,6 @@ test('Adds listings list view widget to pageBuilder',
     await dialog.accept(); // Click "OK" to accept the dialog
   });
 
-  // Navigate back to the Home page
-  await page.getByRole('button', { name: 'home' }).click();
-  await expect(page.locator('xpath=//div[@id=\'sv-cms-dashboard\']/div/div/div/div/div/h3')).toHaveText('Tasks');
+  // Use navigation-helpers and paths constants to navigate to HOME
+  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

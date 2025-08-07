@@ -1,27 +1,17 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Verifies cross site cloning and components',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-
-  // Wait for the home page to load and the "Tasks" heading to be visible
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-
-  //Navigate to Main Navigation navItems
-  await page.getByRole('button', { name: ' sitemap' }).click();
-  await page.getByRole('button', { name: 'Primary ' }).click();
-  await page.getByRole('link', { name: 'Main Navigation' }).click();
-
-  //Verify location
-  await page.getByRole('heading', { name: 'Primary: Main Navigation' }).click();
+  //Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Main Navigation
+  await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_MAIN);
 
   //Verify navItem does not already exist
   await expect(page.getByText('Automation-new-nav-item', { exact: true })).not.toBeVisible();
-
 
   //Create new nav item 
   await page.getByRole('link', { name: 'Create New' }).click();
@@ -91,17 +81,15 @@ test('Verifies cross site cloning and components',
   // Switch back to the original page and perform an edit
   await page.bringToFront();
 
+  //Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Secondary Navigation
+  await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_SECONDARY);
   //Verify navItem does not exist in Secondary navigation
-  await page.getByRole('button', { name: ' sitemap' }).click();
-  await page.getByRole('button', { name: 'Primary ' }).click();
-  await page.getByRole('link', { name: 'Secondary Navigation' }).click();
   await expect(page.getByText('Automation-new-nav-item', { exact: true })).not.toBeVisible();
 
+  //Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Main Navigation
+  await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_MAIN);
   //Edit nav item
-  await page.getByRole('button', { name: ' sitemap' }).click();
-  await page.getByRole('button', { name: 'Primary ' }).click();
-  await page.getByRole('link', { name: 'Main Navigation' }).click();
-  //await page.getByText('Automation-new-nav-item', { exact: true }).click();
+  await page.getByText('Automation-new-nav-item', { exact: true }).click();
   await page.getByRole('row', { name: '   Automation-new-nav-item' }).getByRole('link').nth(1).click();
   await page.locator('input[name="title"]').click();
   await page.locator('input[name="title"]').press('End');
@@ -120,11 +108,10 @@ test('Verifies cross site cloning and components',
   //Verify navItem does not exist in Main navigation
   await expect(page.getByText('Automation-new-nav-item-edit', { exact: true })).not.toBeVisible();
   //await page.getByText('test-cgqa').first().click();
-
+  
+  //Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Secondary Navigation
+  await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_SECONDARY);
   //Verify navItem exists in Secondary navigation
-  await page.getByRole('button', { name: ' sitemap' }).click();
-  await page.getByRole('button', { name: 'Primary ' }).click();
-  await page.getByRole('link', { name: 'Secondary Navigation' }).click();
   await page.getByText('Automation-new-nav-item-edit').click();
   
   //Move navItem to Mircosites
@@ -161,7 +148,6 @@ test('Verifies cross site cloning and components',
   //Verify navItem no longer exists in Microsites
   await expect(page.getByText('Automation-new-nav-item-edit-edit', { exact: true })).not.toBeVisible();
 
-  //Navigates home
-  await page.getByRole('button', { name: 'home' }).click();
-  await page.getByRole('heading', { name: 'Tasks' }).click();
+  //Use navigation-helpers and paths constants to navigate to HOME
+  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

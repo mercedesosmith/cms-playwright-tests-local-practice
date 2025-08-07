@@ -1,23 +1,14 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Verifies Browse Simple Fields exist on a new slide',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-
-  // Wait for the home page to load and the "Tasks" heading to be visible
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-
-  // Verify the "Tasks" text is present
-  await expect(page.locator('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3')).toHaveText('Tasks');
-
-  // Navigate to "Slides"
-  await page.getByRole('button', { name: ' modules' }).click();
-  await page.getByRole('button', { name: 'Collection Types ' }).click();
-  await page.getByRole('link', { name: 'Slides', exact: true }).click();
+  // Use navigation-helpers and paths constants to navigate to MODULES > Collection Types > Slides
+  await navigateToSection(page, baseURL, PAGE_PATHS.MODULES.COLLECTION_TYPES.SLIDES);
 
   // Verify BSF Slide does not exist
   const slideExists = await page.getByText('BSF Slide', { exact: true }).isVisible().catch(() => false);
@@ -97,7 +88,6 @@ test('Verifies Browse Simple Fields exist on a new slide',
   //Verifies slide has been deleted
   await expect(page.locator('text=BSF Slide Edit, BSF Slide')).toHaveCount(0);
 
-  // Navigate back to the home page
-  await page.getByRole('button', { name: 'home' }).click();
-  await expect(page.getByRole('heading', { name: 'Tasks' })).toBeVisible();
+  // Use navigation-helpers and paths constants to navigate to HOME
+  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

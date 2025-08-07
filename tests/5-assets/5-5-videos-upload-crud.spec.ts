@@ -1,7 +1,8 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 // Special logic to skip upload tests with Webkit (Safari) browser because it fails for image and video upload (works for document upload)
-
 test('Uploads video to Asset Library and then deletes it',
   {
       tag: '@smoke'
@@ -12,28 +13,11 @@ test('Uploads video to Asset Library and then deletes it',
                           baseURL.includes('staging') ? 'staging' :
                           baseURL === 'https://rc.simpleviewcms.com/plugins/cms/login/?redirecturl=%2Fnav%2Fhome%2F' ? 'prod' :
                           'other';
-    
-//   // Skip the test if the browser is WebKit and the environment is QA, Staging, or Prod
   test.skip(isWebKit && environmentsToSkip.includes(currentEnvironment), 
   `This test is not compatible with WebKit in ${currentEnvironment} environment.`);
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-  
-  // Wait for the "Assets" button to be visible
-  await page.getByRole('button', { name: ' assets' }).waitFor({ state: 'visible' });
-
-  // Wait for the "Assets" button to be visible
-  await page.getByRole('button', { name: ' assets' }).waitFor({ state: 'visible' });
-
-  // Click the "Assets" button in the navigation
-  await page.getByRole('button', { name: ' assets' }).click();
-
-  // Wait for the "Videos" link to be visible
-  await page.getByRole('link', { name: 'Videos' }).waitFor({ state: 'visible' });
-
-  // Click the "Videos" link in the assets section
-  await page.getByRole('link', { name: 'Videos' }).click();
+  // Use navigation-helpers and paths constants to navigate to ASSETS > Videos
+  await navigateToSection(page, baseURL, PAGE_PATHS.ASSET_LIBRARY.VIDEOS);
 
   // Click the "Create New" link to create a new video asset
   await page.getByRole('link', { name: 'Create New' }).click();

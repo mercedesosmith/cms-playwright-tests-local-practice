@@ -1,21 +1,14 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Tests Map Pubiliser by creating and deleting a map',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-
-  // Wait for the home page to load and the "Tasks" heading to be visible
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-
-  // Navigating to Maps Module
-  await page.getByRole('button', { name: 'modules' }).click();
-  await page.getByRole('button', { name: 'Map Publisher' }).click();
-  await page.getByRole('link', { name: 'Maps' }).click();
-  await page.getByRole('heading', { name: 'Maps' }).click();
+  // Use navigation-helpers and paths constants to navigate to MODULES > Map Publisher > Maps
+  await navigateToSection(page, baseURL, PAGE_PATHS.MODULES.MAP_PUBLISHER.MAP);
 
   // Check if "Automation Map" exists as a link or plain text
   const linkExists = await page.getByRole('link', { name: 'Automation Map' }).isVisible().catch(() => false);
@@ -97,13 +90,13 @@ test('Tests Map Pubiliser by creating and deleting a map',
   await page.locator('xpath=//body/div[2]/div[2]/div[2]/div/form/div/div[1]/div/div/div/div/div/div/div/div/div[3]/div/div/div[1]/div[2]/div/div[2]/input').fill('-110.96660057430115');
   await page.getByRole('button', { name: 'Save Changes' }).click();
 
-  // Verify feed and map point items exist in pageBuilder
+  // Verify feed and map point items exist in Map Builder preview
   await page.locator('iframe[name="previewFrame"]').contentFrame().getByRole('button', { name: '101 Riverviews' }).click();
   await page.locator('iframe[name="previewFrame"]').contentFrame().getByRole('button', { name: 'Hide Details' }).click();
   await page.locator('iframe[name="previewFrame"]').contentFrame().getByRole('button', { name: 'Simpleview' }).click();
   await page.locator('iframe[name="previewFrame"]').contentFrame().getByRole('button', { name: 'Hide Details' }).click();
 
-  // Verify map title exists in pageBuilder
+  // Verify map title exists in Map Builder preview
   await page.locator('iframe[name="previewFrame"]').contentFrame().getByText('Automation Map').nth(1).click();
 
   // Publishes map
@@ -120,7 +113,6 @@ test('Tests Map Pubiliser by creating and deleting a map',
   await expect(page.getByRole('link', { name: 'Automation Map' })).not.toBeVisible();
   await expect(page.getByText('Automation Map', { exact: true })).not.toBeVisible();
 
-  //Navigates home
-  await page.getByRole('button', { name: 'home' }).click();
-  await page.getByRole('heading', { name: 'Tasks' }).click();
+  // Use navigation-helpers and paths constants to navigate to HOME
+  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

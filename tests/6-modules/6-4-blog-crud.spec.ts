@@ -1,24 +1,14 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Verifies Blog function by creating, updating, and deleting',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-
-  // Wait for the home page to load and the "Tasks" heading to be visible
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-
-  // Navigate to Blog
-  await page.getByRole('button', { name: 'modules' }).click();
-  await page.getByRole('button', { name: 'Public Relations' }).click();
-  await page.getByRole('button', { name: 'Blog ', exact: true }).click();
-  await page.getByRole('link', { name: 'Posts' }).click();
-
-  // Verify Location
-  await page.getByRole('heading', { name: 'Blog Posts' }).click();
+  // Use navigation-helpers and paths constants to navigate to MODULES > Public Relations > Blog > Posts
+  await navigateToSection(page, baseURL, PAGE_PATHS.MODULES.PUBLIC_RELATIONS.BLOG.POSTS);
 
   // Verify Automation Blog doesn't already exist
   const linkExists = await page.getByRole('link', { name: 'Automation Blog' }).isVisible().catch(() => false);
@@ -115,6 +105,6 @@ test('Verifies Blog function by creating, updating, and deleting',
   await page.locator('xpath=//body/div[1]/div[3]/div/div[4]/div[2]/table/tbody/tr[1]/td[1]/div/div/div[1]/a[3]').click();
   await page.getByRole('button', { name: 'OK' }).click();
 
-  // Navigate back to home
-  await page.getByRole('button', { name: ' home' }).click();
+  // Use navigation-helpers and paths constants to navigate to HOME
+  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

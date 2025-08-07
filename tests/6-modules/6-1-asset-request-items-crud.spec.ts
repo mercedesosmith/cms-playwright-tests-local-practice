@@ -1,4 +1,6 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 // Special logic to skip upload tests with Webkit (Safari) browser because it fails for image and video upload (works for document upload)
 test('Asset Request Item CRUD',
@@ -16,12 +18,9 @@ test('Asset Request Item CRUD',
   test.skip(isWebKit && environmentsToSkip.includes(currentEnvironment), 
   `This test is not compatible with WebKit in ${currentEnvironment} environment.`);
 
-  // Navigation to Asset Request module and start asset request item creation
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-  await page.getByRole('button', { name: ' modules' }).click();
-  await page.getByRole('button', { name: 'Asset Request ' }).click();
-  await page.getByRole('link', { name: 'Items' }).click();
+  // Use navigation-helpers and paths constants to navigate to MODULES > Asset Request > Items
+  await navigateToSection(page, baseURL, PAGE_PATHS.MODULES.ASSET_REQUEST.ITEMS);
+  // Start asset request item creation
   await page.getByRole('link', { name: 'Create New' }).click();
   await page.getByRole('button', { name: 'images' }).click();
   await page.getByRole('link', { name: 'Create New' }).click();
@@ -55,6 +54,7 @@ test('Asset Request Item CRUD',
   await page.getByRole('row', { name: uniqueName }).getByRole('link').first().click();
   await page.locator('input[name="title"]').click();
   await page.locator('input[name="title"]').press('End');
+  
   // Append " - Edit" to the unique name
     const updatedName = `${uniqueName} - Edit`;
   await page.locator('input[name="title"]').fill(updatedName);

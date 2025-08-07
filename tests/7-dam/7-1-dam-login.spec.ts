@@ -1,5 +1,6 @@
-// This test file is designed to run against the CMS login page and verify various elements on the home page after logging in.
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 // Import and load environment variables from the .env file
 import * as dotenv from 'dotenv';
@@ -10,16 +11,10 @@ test('Verifies Cloudinary login and DAM functionality',
       tag: '@smoke'
   }, async ({ page, baseURL, context }) => {
   
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
+  // Use navigation-helpers and paths constants to navigate to HOME
+  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 
-  // Wait for the home page to load and the "Tasks" heading to be visible
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-
-  // Verify the "Tasks" text is present
-  await expect(page.locator('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3')).toHaveText('Tasks');
-
-  // Click the material symbols icon
+  // Click DAM in the left nav
   await page.locator('css=.material-symbols-outlined').click();
 
   // Click the "Sign in" link inside the iframe and wait for the new tab to open
@@ -74,10 +69,7 @@ test('Verifies Cloudinary login and DAM functionality',
   // Wait for "Upload" button inside the iframe
   await expect(frame.locator('[data-test="upload-btn"]')).toBeVisible();
 
-  // Click the home icon
-  await page.locator('css=.fa-home').click();
-
-  // Verify the text "Tasks" is present again
-  await expect(page.locator('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3')).toHaveText('Tasks');
+  // Use navigation-helpers and paths constants to navigate to HOME
+  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });
 

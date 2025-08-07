@@ -1,26 +1,14 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Tests the autosave feature in pageBuilder',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Go to the home page
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-
-  // Wait for the dashboard "Tasks" heading to appear
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-
-  // Open the Sitemap
-  await page.getByRole('button', { name: ' sitemap' }).click();
-
-  // Expand the "Primary" navigation section
-  await page.getByRole('button', { name: 'Primary ' }).waitFor({ state: 'visible' });
-  await page.getByRole('button', { name: 'Primary ' }).click();
-
-  // Click "Main Navigation"
-  await page.getByRole('link', { name: 'Main Navigation' }).waitFor({ state: 'visible' });
-  await page.getByRole('link', { name: 'Main Navigation' }).click();
+  // Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Main Navigation
+  await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_MAIN);
 
   // Start creating a new nav item
   await page.getByRole('link', { name: 'Create New' }).click();
