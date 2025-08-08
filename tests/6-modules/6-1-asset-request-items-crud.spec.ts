@@ -44,7 +44,10 @@ test('Asset Request Item CRUD',
   const tileWrapper = page.locator('div.tileWrapper', {
     has: page.locator('div.titleRow', { hasText: uniqueName })
   });
-  await tileWrapper.locator('div.imageRow').hover();
+  await Promise.all([
+    tileWrapper.locator('div.imageRow').hover(),
+    tileWrapper.locator('div.imageRow button:has-text("Select")').waitFor({ state: 'visible', timeout: 5000 })
+  ]);
   await tileWrapper.locator('div.imageRow button:has-text("Select")').click();
   await page.locator('select[name="availability"]').selectOption('download_requires_approval');
   await page.getByRole('button', { name: 'Save Changes' }).click();
