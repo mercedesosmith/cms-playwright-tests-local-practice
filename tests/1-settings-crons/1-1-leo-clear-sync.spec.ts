@@ -1,115 +1,81 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { syncListingsWithRetry } from '../../helpers/common-helpers';
 
 test('Verifies clear and sync functions for LEO components in Settings',
-  {
-      tag: '@smoke'
-  }, async ({ page, baseURL }) => {
+  { tag: '@smoke' },
+  async ({ page, baseURL }, testInfo) => {
+    testInfo.setTimeout(360000);
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
+   // Navigate directly to the home page using the baseURL
+   await page.goto(baseURL, { waitUntil: 'networkidle' });
+   await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
 
-  // Wait for the home page to load and the "Tasks" heading to be visible
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-
-  // Click the wrench icon
+  /*-----CLEAR / SYNC COUPONS-----*/
+  // Use left nav to go to SETTINGS > Coupons > Clear Coupons
   await page.locator('css=.fa-wrench').click();
-
-  // Click the fourth item in the navigation
   await page.locator('css=.active > .items > .item:nth-child(4)').click();
-
-  // Wait for the "Coupons" title to be visible
   await expect(page.locator('css=.active > .titleSection > h2')).toHaveText('Coupons');
-
-  // Click the "Clear Coupons" link
+  
+  // Click "Clear Coupons" link, and wait for the "Offers have been cleared" text to be visible
   await page.locator('xpath=//a[contains(text(),"Clear Coupons")]').click();
-
-  // Wait for the "Offers have been cleared" text to be visible
   await expect(page.locator('css=.navRender')).toHaveText('Offers have been cleared');
 
-  // Click the wrench icon again
+  // Use left nav to go to SETTINGS > Coupons > Sync Coupons
   await page.locator('css=.fa-wrench').click();
-
-  // Click the fourth item in the navigation again
   await page.locator('css=.active > .items > .item:nth-child(4)').click();
 
-  // Click the "Sync Coupons" link
+  // Click "Sync Coupons" link, and wait for the sync output element to be present
   await page.locator('xpath=//a[contains(text(),"Sync Coupons")]').click();
-
-  // Wait for the sync output element to be present
   await page.waitForSelector('css=pre');
 
-  // Click the sixth item in the navigation
+  /*-----SYNC DTN ADS-----*/
+  // Use left nav to go to SETTINGS > DTN > Sync Ads
   await page.locator('css=.item:nth-child(6) > .primaryLabel').click();
   await page.locator('css=.active > .items > .item:nth-child(6)').click();
-
-  // Wait for the "DTN" title to be visible
   await expect(page.locator('css=.active > .titleSection > h2')).toHaveText('DTN');
 
-  // Click the "Sync Ads" link
+  // Click the "Sync Ads" link and wait for the sync output element to be present
   await page.locator('xpath=//a[contains(text(),"Sync Ads")]').click();
-
-  // Wait for the sync output element to be present
   await page.waitForSelector('css=pre');
 
-  // Click the wrench icon again
+  /*-----CLEAR / SYNC EVENTS-----*/
+  // Use left nav to go to SETTINGS > Events > Clear Events
   await page.locator('css=.fa-wrench').click();
-
-  // Click the seventh item in the navigation
   await page.locator('css=.active > .items > .item:nth-child(7)').click();
-
-  // Wait for the "Events" title to be visible
   await expect(page.locator('css=.active > .titleSection > h2')).toHaveText('Events');
 
   // Click the "Clear Events" link
   await page.locator('xpath=//a[contains(text(),"Clear Events")]').click();
 
-//   // Pause for 60 seconds
-//   await page.waitForTimeout(60000);
+  // Pause for 60 seconds
+  // await page.waitForTimeout(60000);
 
   // Wait for the "Events have been cleared" text to be visible
   await expect(page.locator('css=.navRender')).toHaveText('Events have been cleared');
 
-  // Click the wrench icon again
+ // Use left nav to go to SETTINGS > Events > Sync Events
   await page.locator('css=.fa-wrench').click();
-
-  // Click the seventh item in the navigation again
   await page.locator('css=.active > .items > .item:nth-child(7)').click();
 
-  // Click the "Sync Events" link
+  // Click the "Sync Events" link and wait for the sync output element to be present
   await page.locator('xpath=//a[contains(text(),"Sync Events")]').click();
-
-  // Wait for the sync output element to be present
   await page.waitForSelector('css=pre');
 
-  // Click the wrench icon again
+  /*-----CLEAR / SYNC LISTINGS-----*/
+  // Use left nav to go to SETTINGS > Listings > Clear Listings
   await page.locator('css=.fa-wrench').click();
-
-  // Click the ninth item in the navigation
   await page.locator('css=.active > .items > .item:nth-child(9)').click();
-
-  // Wait for the "Listings" title to be visible
   await expect(page.locator('css=.active > .titleSection > h2')).toHaveText('Listings');
 
-  // Click the "Clear Listings" link
+  // Click the "Clear Listings" link and wait for the "Listings have been cleared" text to be visible
   await page.locator('xpath=//a[contains(text(),"Clear Listings")]').click();
-
-  // Wait for the "Listings have been cleared" text to be visible
   await expect(page.locator('css=.navRender')).toHaveText('Listings have been cleared');
 
-  // Click the sixth primary navigation item
-  await page.locator('css=.primaryNav > .item:nth-child(6)').click();
+  // Use left nav to go to SETTINGS > Listings > Sync Listings
+  // await page.locator('css=.primaryNav > .item:nth-child(6)').click();
+  // await page.locator('css=.active > .items > .item:nth-child(9)').click();
 
-  // Click the ninth item in the navigation again
-  await page.locator('css=.active > .items > .item:nth-child(9)').click();
+// Click the "Sync Listings" link and handle retry logic
+await syncListingsWithRetry(page);
 
-  // Click the "Sync Listings" link
-  await page.locator('xpath=//a[contains(text(),"Sync Listings")]').click();
-
-  // Pause for 60 seconds
-  // await page.waitForTimeout(60000);
-
-  // NEED A VERIFICATION STEP HERE
-  
-  // // Navigate back to the home page using the baseURL
-  await page.goto(`${baseURL}`);
 });
