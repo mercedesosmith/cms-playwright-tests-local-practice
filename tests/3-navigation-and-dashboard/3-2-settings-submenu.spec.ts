@@ -63,6 +63,18 @@ test('Verifies submenu items and navigation to Field Builder and Redirects',
   await page.getByRole('link', { name: 'CMS Tags' }).click();
   await expect(page.locator('css=h1')).toHaveText('CMS Tags');
   await expect(page.locator('css=.button_core_create')).toBeVisible();
+
+  // Verify navigation to Settings > Users > Manage Users
+  await page.getByRole('button', { name: ' settings' }).click();
+  await page.getByRole('button', { name: 'Users ' }).click();
+  await page.getByRole('link', { name: 'Manage Users' }).click();
+  await expect(page.getByRole('heading', { name: 'Users' })).toBeVisible();
+
+  // Verify navigation to Settings > Users > Manage Roles
+  await page.getByRole('button', { name: ' settings' }).click();
+  await page.getByRole('button', { name: 'Users ' }).click();
+  await page.getByRole('link', { name: 'Manage Roles' }).click();
+  await expect(page.getByRole('heading', { name: 'Roles' })).toBeVisible();
   
   // Return to Dashboard
   await page.getByRole('button', { name: 'home' }).click();
