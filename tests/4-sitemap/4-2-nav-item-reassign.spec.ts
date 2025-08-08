@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/custom-test';
 import { navigateToSection } from '../../helpers/navigation-helpers';
 import { PAGE_PATHS } from '../../constants/paths';
 
-test('Verifies cross site cloning and components',
+test('Verifies nav item can be cloned, edited, and reassigned to another section',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
