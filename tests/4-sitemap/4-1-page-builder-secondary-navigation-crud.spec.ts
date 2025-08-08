@@ -1,27 +1,14 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Navigates to secondary navigation and verifies items',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-
-  // Wait for the home page to load and the "Tasks" heading to be visible
-  await page.getByRole('heading', { name: 'Tasks' }).waitFor({ state: 'visible' });
-
-  // Click the Sitemap button
-  await page.getByRole('button', { name: 'sitemap' }).click();
-
-  // Click the Primary button
-  await page.getByRole('button', { name: 'Primary' }).click();
-
-  // Click the "Secondary Navigation" link
-  await page.getByRole('link', { name: 'Secondary Navigation' }).click();
-
-  // Verify the "Primary: Secondary Navigation Navigation Section" heading is present
-  await expect(page.getByRole('heading', { name: 'Primary: Secondary Navigation' })).toHaveText('Primary: Secondary Navigation Navigation Section');
+  // Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Secondary Navigation
+  await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_SECONDARY);
 
   // Click the "Create New" link
   await page.getByRole('link', { name: 'Create New' }).click();
@@ -130,9 +117,6 @@ const iframeContent = await page.evaluate(() => {
   // Click the "OK" button
   await page.getByRole('button', { name: 'OK' }).click();
 
-  // Click the Home button
-  await page.getByRole('button', { name: 'home' }).click();
-
-  // Verify the "Tasks" text is present
-  await expect(page.getByRole('heading', { name: 'Tasks' })).toHaveText('Tasks');
+  // Use navigation-helpers and paths constants to navigate to HOME
+  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

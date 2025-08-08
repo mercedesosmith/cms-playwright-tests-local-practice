@@ -1,5 +1,5 @@
 import { Page } from '@playwright/test';
-import { PAGE_PATHS } from '../constants/test-data';
+import { PAGE_PATHS } from '../constants/paths';
 
 // Recursive type that gets all string values from nested objects
 type RecursiveStringValues<T> = T extends string 
@@ -22,8 +22,12 @@ export async function navigateToSection(
     baseURL: string, 
     path: PathValue
 ) {
-// Remove /nav/home from baseURL if it exists
     const cleanBaseURL = baseURL.replace(/\/nav\/home\/?$/, '').replace(/\/$/, '');
     const cleanPath = typeof path === 'string' ? path.replace(/^\//, '') : '';
-    await page.goto(`${cleanBaseURL}/${cleanPath}`, { waitUntil: 'networkidle' });
+
+    // Only wait for domcontentloaded (usually enough for SPA/admin UIs)
+    await page.goto(`${cleanBaseURL}/${cleanPath}`, { 
+        waitUntil: 'domcontentloaded',
+        timeout: 15000 // Reduce timeout to 15s for faster feedback
+    });
 }

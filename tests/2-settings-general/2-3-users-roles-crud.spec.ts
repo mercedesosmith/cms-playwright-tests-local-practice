@@ -1,4 +1,6 @@
-import { test, expect, Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 // Helper function to login with a specified user
 async function loginWithUser(
@@ -42,10 +44,8 @@ test.describe.serial('Settings Users Test', () => {
     }
     await page.goto(baseURL, { waitUntil: 'networkidle' });
 
-    // Navigate to Manage Roles and start creating a new role
-    await page.getByRole('button', { name: ' settings' }).click();
-    await page.getByRole('button', { name: 'Users ' }).click();
-    await page.getByRole('link', { name: 'Manage Roles' }).click();
+    // Use navigation-helpers and paths constants to navigate to SETTINGS > Users > Manage Roles
+    await navigateToSection(page, baseURL, PAGE_PATHS.SETTINGS.USERS.MANAGE_ROLES);
     await page.getByRole('link', { name: 'Create New' }).click();
 
     // Generate a unique role name and fill out the form
@@ -58,9 +58,8 @@ test.describe.serial('Settings Users Test', () => {
     await page.getByRole('button', { name: 'Save Changes' }).click();
 
     // ----------- ADMIN USER: Assign Automation role to a test user -----------
-    await page.getByRole('button', { name: ' settings' }).click();
-    await page.getByRole('button', { name: 'Users ' }).click();
-    await page.getByRole('link', { name: 'Manage Users' }).click();
+    // Use navigation-helpers and paths constants to navigate to SETTINGS > Users > Manage Users
+    await navigateToSection(page, baseURL, PAGE_PATHS.SETTINGS.USERS.MANAGE_USERS);
 
     // Sync users if no users exist yet
     if (await page.locator('body').getByText('There have been no items created yet.').isVisible()) {
@@ -100,10 +99,9 @@ test.describe.serial('Settings Users Test', () => {
     // ----------- ADMIN USER: Login and clean up Automation role -----------
     await loginWithUser(page, baseURL, process.env.CMS_USERNAME as string, process.env.CMS_PASSWORD as string);
 
-    // Navigate to Manage Roles and filter for the Automation role
-    await page.getByRole('button', { name: ' settings' }).click();
-    await page.getByRole('button', { name: 'Users ' }).click();
-    await page.getByRole('link', { name: 'Manage Roles' }).click();
+    // Use navigation-helpers and paths constants to navigate to SETTINGS > Users > Manage Roles
+    await navigateToSection(page, baseURL, PAGE_PATHS.SETTINGS.USERS.MANAGE_ROLES);
+    // Filter for the Automation role
     await page.getByRole('textbox').click();
     await page.getByRole('textbox').fill('Automation');
     await page.getByRole('button', { name: 'Filter' }).click();

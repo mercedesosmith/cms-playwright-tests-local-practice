@@ -57,6 +57,12 @@ test('Verifies submenu items and navigation to Field Builder and Redirects',
   await page.getByRole('link', { name: 'Redirects' }).click();
   await expect(page.locator('css=h1')).toHaveText('Redirects');
   await expect(page.locator('css=.button_core_create')).toBeVisible();
+
+  // Verify navigation to Settings > CMS Tags
+  await page.getByRole('button', { name: ' settings' }).click();
+  await page.getByRole('link', { name: 'CMS Tags' }).click();
+  await expect(page.locator('css=h1')).toHaveText('CMS Tags');
+  await expect(page.locator('css=.button_core_create')).toBeVisible();
   
   // Return to Dashboard
   await page.getByRole('button', { name: 'home' }).click();

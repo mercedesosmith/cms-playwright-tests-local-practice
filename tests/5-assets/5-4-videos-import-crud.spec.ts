@@ -1,27 +1,14 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Imports video from youtube into Asset Library then deletes it',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
   
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-  
-  // Wait for the "Assets" button to be visible
-  await page.getByRole('button', { name: ' assets' }).waitFor({ state: 'visible' });
-
-  // Wait for the "Assets" button to be visible
-  await page.getByRole('button', { name: ' assets' }).waitFor({ state: 'visible' });
-
-  // Click the "Assets" button in the navigation
-  await page.getByRole('button', { name: ' assets' }).click();
-
-  // Wait for the "Videos" link to be visible
-  await page.getByRole('link', { name: 'Videos' }).waitFor({ state: 'visible' });
-
-  // Click the "Videos" link in the assets section
-  await page.getByRole('link', { name: 'Videos' }).click();
+  // Use navigation-helpers and paths constants to navigate to ASSETS > Videos
+  await navigateToSection(page, baseURL, PAGE_PATHS.ASSET_LIBRARY.VIDEOS);
 
   // Click the "Create New" link to create a new video asset
   await page.getByRole('link', { name: 'Create New' }).click();
@@ -111,15 +98,13 @@ test('Imports video from youtube into Asset Library then deletes it',
   // Verify that the updated asset is no longer visible
   await expect(page.getByText(updatedName)).toBeHidden();
 
-  //Navigates to the Image Asset Library and searches for the video thumbnail
-  await page.getByRole('button', { name: ' assets' }).click();
-  await page.getByRole('link', { name: 'Images' }).click();
-  await page.getByRole('heading', { name: 'Asset Library: Images' }).click();
+  // Use navigation-helpers and paths constants to navigate to ASSETS > Images, then search for video thumbnail
+  await navigateToSection(page, baseURL, PAGE_PATHS.ASSET_LIBRARY.IMAGES);
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').click();
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').fill('16 things');
   await page.getByRole('button', { name: 'Filter' }).click();
 
-  //Searches for Images that have "16 Things" in the title
+  // Searches for Images that have "16 Things" in the title
   let items = await page.locator('span.title', { hasText: '16 Things' });
   let itemCount = await items.count();
   console.log(`Number of video image thumbs found: ${itemCount}`);
@@ -170,7 +155,4 @@ test('Imports video from youtube into Asset Library then deletes it',
   //Sets filter back to Archived = No
   await page.locator('select[name="deleted"]').selectOption('false');
   await page.getByRole('button', { name: 'Filter' }).click();
-
-  // Navigate back to home
-  await page.getByRole('button', { name: ' home' }).click();
 });

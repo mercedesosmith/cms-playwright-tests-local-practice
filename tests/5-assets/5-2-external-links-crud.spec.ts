@@ -1,24 +1,14 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Creates external link in Asset Library then deletes it',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-
-  // Wait for the "Assets" button to be visible
-  await page.getByRole('button', { name: ' assets' }).waitFor({ state: 'visible' });
-
-  // Click the "Assets" button in the navigation
-  await page.getByRole('button', { name: ' assets' }).click();
-
-  // Wait for the "External Links" link to be visible
-  await page.getByRole('link', { name: 'External Links' }).waitFor({ state: 'visible' });
-
-  // Click the "External Links" link in the assets section
-  await page.getByRole('link', { name: 'External Links' }).click();
+  // Use navigation-helpers and paths constants to navigate to ASSETS > External Links
+  await navigateToSection(page, baseURL, PAGE_PATHS.ASSET_LIBRARY.EXTERNAL_LINKS);
 
   // Click the "Create New" link to create a new external link asset
   await page.getByRole('link', { name: 'Create New' }).click();

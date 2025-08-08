@@ -1,9 +1,8 @@
 import { test, expect } from '../../fixtures/custom-test';
 import { navigateToSection } from '../../helpers/navigation-helpers';
-import { PAGE_PATHS } from '../../constants/test-data';
+import { PAGE_PATHS } from '../../constants/paths';
 
 // Special logic to skip upload tests with Webkit (Safari) browser because it fails for image and video upload (works for document upload)
-
 test('Uploads image to Asset Library and then deletes it',
   {
       tag: '@smoke'
@@ -14,27 +13,10 @@ test('Uploads image to Asset Library and then deletes it',
                           baseURL.includes('staging') ? 'staging' :
                           baseURL === 'https://rc.simpleviewcms.com/plugins/cms/login/?redirecturl=%2Fnav%2Fhome%2F' ? 'prod' :
                           'other';
-    
-//   // Skip the test if the browser is WebKit and the environment is QA, Staging, or Prod
   test.skip(isWebKit && environmentsToSkip.includes(currentEnvironment), 
   `This test is not compatible with WebKit in ${currentEnvironment} environment.`);
   
-  // // Navigate directly to the home page using the baseURL
-  // await page.goto(baseURL, { waitUntil: 'networkidle' });
-  
-  // // Wait for the "Assets" button to be visible
-  // await page.getByRole('button', { name: ' assets' }).waitFor({ state: 'visible' });
-
-  // // Click the "Assets" button in the navigation
-  // await page.getByRole('button', { name: ' assets' }).click();
-
-  // // Wait for the "Images" link to be visible
-  // await page.getByRole('link', { name: 'Images' }).waitFor({ state: 'visible' });
-
-  // // Click the "Images" link in the assets section
-  // await page.getByRole('link', { name: 'Images' }).click();
-
-  // Use the helper function to navigate to the Documents section of the Asset Library
+  // Use navigation-helpers and paths constants to navigate to ASSETS > Images
   await navigateToSection(page, baseURL, PAGE_PATHS.ASSET_LIBRARY.IMAGES);
 
   // Click the "Create New" link to create a new image asset
@@ -53,7 +35,7 @@ test('Uploads image to Asset Library and then deletes it',
   // Save the unique name for use in subsequent tests
   console.log(`Created asset with name: ${uniqueName}`);
   
-  // Select the file from the local machine using a relative path
+  // // Select the file from the local machine using a relative path
   await page.locator('input[type="file"]').setInputFiles('./assets/image-asset.jpg');
 
   // Check if the "Continue Uploading" button is visible

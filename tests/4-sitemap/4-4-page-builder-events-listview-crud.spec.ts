@@ -1,38 +1,20 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Adds events list view widget to pageBuilder',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-  
-  // Wait for the home page to load and the "Tasks" heading to be visible
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-
-  // Verify the "Tasks" text is present
-  await expect(page.locator('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3')).toHaveText('Tasks');
-
-  // Click the Sitemap icon
-  await page.getByRole('button', { name: ' sitemap' }).click();
-
-  // Wait for the "Primary" button to be visible before clicking it
-  await page.getByRole('button', { name: 'Primary ' }).waitFor({ state: 'visible' });
-  await page.getByRole('button', { name: 'Primary ' }).click();
-
-  // Wait for the "Main Navigation" link to be visible before clicking it
-  await page.getByRole('link', { name: 'Main Navigation' }).waitFor({ state: 'visible'});
-  await page.getByRole('link', { name: 'Main Navigation' }).click();
-
-  // Verify h1 text
-  await expect(page.locator('xpath=//h1[contains(.,\'Primary: Main Navigation Navigation Section\')]')).toHaveText('Primary: Main Navigation Navigation Section');
+// Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Main Navigation
+await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_MAIN);
      
-  // Verify the nav item titled with text "QA Automation Test - Do not move" is present
-  await expect(page.locator('xpath=//tr[13]/td[2]/div')).toHaveText('QA Automation Test - Do not move');
+// Verify the nav item titled with text "QA Automation Test - Do not move" is present
+await expect(page.locator('xpath=//tr[13]/td[2]/div')).toHaveText('QA Automation Test - Do not move');
  
-  // Click the edit link for the row to go to Page Builder
-  await page.getByRole('row', { name: 'QA Automation Test - Do' }).getByRole('link').first().click();
+// Click the edit link for the row to go to Page Builder
+await page.getByRole('row', { name: 'QA Automation Test - Do' }).getByRole('link').first().click();
  
 // Click the "Add" button to open the widget selection menu
 await page.getByText('Add', { exact: true }).nth(2).click();
@@ -55,29 +37,29 @@ await page.getByRole('option', { name: 'Default', exact: true }).click();
 // Save the changes made to the widget
 await page.getByRole('button', { name: 'Save Changes' }).click();
 
-  // Switch to the iframe and verify the "Keyword" text is visible
-  await page.locator('iframe[name="previewFrame"]').contentFrame().getByText('Keyword').waitFor({ state: 'visible' });
+// Switch to the iframe and verify the "Keyword" text is visible
+await page.locator('iframe[name="previewFrame"]').contentFrame().getByText('Keyword').waitFor({ state: 'visible' });
 
-  // Click the "List" link
-  await page.locator('iframe[name="previewFrame"]').contentFrame().getByText('List').click();
-  
-  // Click to remove the widget 
-  await page.locator('.contentArea > .item > .bar > .gearArea > .fa').first().click();
-  await page.getByRole('link', { name: ' Remove' }).click();
-  await page.getByRole('button', { name: 'Yes, I want to remove' }).click();
+// Click the "List" link
+await page.locator('iframe[name="previewFrame"]').contentFrame().getByText('List').click();
 
-  // Switch to the iframe and verify the "Keyword" text is no longer visible
-  await page.locator('iframe[name="previewFrame"]').contentFrame().getByText('Keyword').waitFor({ state: 'detached' });
+// Click to remove the widget 
+await page.locator('.contentArea > .item > .bar > .gearArea > .fa').first().click();
+await page.getByRole('link', { name: ' Remove' }).click();
+await page.getByRole('button', { name: 'Yes, I want to remove' }).click();
 
-  // Click the Exit button to close Page Builder
-  await page.getByRole('button', { name: 'Exit' }).click();
-  
-  // Listen for the browser dialog event and confirm exit without saving
-  page.on('dialog', async (dialog) => {
-  console.log(`Dialog message: ${dialog.message()}`); // Log the dialog message
-  await dialog.accept(); // Click "OK" to accept the dialog
-  });
+// Switch to the iframe and verify the "Keyword" text is no longer visible
+await page.locator('iframe[name="previewFrame"]').contentFrame().getByText('Keyword').waitFor({ state: 'detached' });
 
-  // Navigate back to the Home page
-  await page.getByRole('button', { name: 'home' }).click();
+// Click the Exit button to close Page Builder
+await page.getByRole('button', { name: 'Exit' }).click();
+
+// Listen for the browser dialog event and confirm exit without saving
+page.on('dialog', async (dialog) => {
+console.log(`Dialog message: ${dialog.message()}`); // Log the dialog message
+await dialog.accept(); // Click "OK" to accept the dialog
+});
+
+// Navigate back to the Home page
+await page.getByRole('button', { name: 'home' }).click();
 });

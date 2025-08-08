@@ -1,20 +1,14 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Creates new CMS tag, adds to nav item, verifies it is applied and then deletes the tag',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
-
-  // Wait for the home page to load and verify the "Tasks" heading is visible
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-  await expect(page.locator('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3')).toHaveText('Tasks');
-
-  // Navigate to the "CMS Tags" section
-  await page.getByRole('button', { name: 'settings' }).click();
-  await page.getByRole('link', { name: 'CMS Tags' }).click();
+  // Use navigation-helpers and paths constants to navigate to SETTINGS > CMS Tags
+  await navigateToSection(page, baseURL, PAGE_PATHS.SETTINGS.TAGS);
 
   // Verify the "CMS Tags" title is present
   await expect(page.locator('xpath=//h1[contains(.,\'CMS Tags\')]')).toHaveText('CMS Tags');
@@ -38,10 +32,8 @@ test('Creates new CMS tag, adds to nav item, verifies it is applied and then del
   // Verify the edited tag is present
   await expect(page.locator('xpath=//td[2]/div[contains(text(),"00-automation tag - edit")]')).toHaveText('00-automation tag - edit');
 
-  // Navigate to the Main Navigation section
-  await page.getByRole('button', { name: 'sitemap' }).click();
-  await page.getByRole('button', { name: 'Primary' }).click();
-  await page.getByRole('link', { name: 'Main Navigation' }).click();
+  // Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Main Navigation
+  await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_MAIN);
 
   // Interact with the "QA Automation Test - Do" row
   await page.getByRole('row', { name: 'QA Automation Test - Do' }).getByRole('link').nth(1).click();
@@ -67,9 +59,8 @@ test('Creates new CMS tag, adds to nav item, verifies it is applied and then del
   // Verify the tag is present in the search results
   await expect(page.locator('xpath=//td[2]/div')).toHaveText('QA Automation Test - Do not move');
 
-  // Navigate back to the "CMS Tags" section
-  await page.getByRole('button', { name: 'settings' }).click();
-  await page.getByRole('link', { name: 'CMS Tags' }).click();
+  // Use navigation-helpers and paths constants to navigate to SETTINGS > CMS Tags
+  await navigateToSection(page, baseURL, PAGE_PATHS.SETTINGS.TAGS);
 
   // Verify the edited tag is present
   await expect(page.locator('xpath=//td[2]/div[contains(text(),"00-automation tag - edit")]')).toHaveText('00-automation tag - edit');
@@ -83,7 +74,6 @@ test('Creates new CMS tag, adds to nav item, verifies it is applied and then del
   // Verify the tag is no longer present
   await expect(page.locator('css=.bodyRow:nth-child(1) > td:nth-child(2) > .cellWrapper')).not.toHaveText('00-automation tag - edit');
 
-  // Navigate back to the home page
-  await page.getByRole('button', { name: 'home' }).click();
-  await expect(page.getByRole('heading', { name: 'Tasks' })).toBeVisible();
+  // Use navigation-helpers and paths constants to navigate to HOME
+  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });
