@@ -1,4 +1,4 @@
-export const MODULE_PATHS = {
+export const MODULES_PATHS = {
     ASSET_REQUEST: {
         ITEMS: '/nav/modules/asset_request/items',
         CATEGORIES: '/nav/modules/asset_request/categories',

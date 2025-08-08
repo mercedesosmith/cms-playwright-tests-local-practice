@@ -1,4 +1,4 @@
-export const ASSET_PATHS = {
+export const ASSETS_PATHS = {
     DOCUMENTS: '/nav/assets/documents',
     EXTERNAL_LINKS: '/nav/assets/links',
     IMAGES: '/nav/assets/images',
