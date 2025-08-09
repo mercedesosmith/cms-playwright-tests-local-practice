@@ -20,9 +20,9 @@ export async function syncListingsWithRetry(page: Page, maxRetries = 2) {
       await page.locator('css=.active > .items > .item:nth-child(9)').click();
       await page.locator('xpath=//a[contains(text(),"Sync Listings")]').click();
   
-      // Wait up to 2 minutes for either the output or a 504 response
+      // Wait up to 2 minutes for either the on-screen sync output or a 504 timeout response
       const result = await Promise.race([
-        page.waitForSelector('css=pre', { timeout: 120000 }).then(() => 'pre'),
+        page.getByText('errors No Updates').waitFor({ timeout: 120000 }).then(() => 'noErrors'),
         page.waitForResponse(
           response =>
             response.url().includes('/nav/ajax/settings/listings/sync/') &&
@@ -31,17 +31,16 @@ export async function syncListingsWithRetry(page: Page, maxRetries = 2) {
         ).then(() => '504')
       ]);
   
-      if (result === 'pre') {
+      if (result === 'noErrors') {
         // Success, continue on
         return;
       } else if (result === '504' && attempt < maxRetries) {
-        // Got 504, wait 1 minute and retry
+        // Got 504, wait 1 minute for the sync to finish and retry
         await page.waitForTimeout(60000);
         continue;
       } else if (result === '504' && attempt === maxRetries) {
-        // Final failure, warn but do not throw
-        console.warn('Warning: Sync Listings failed after maximum retries due to repeated 504 Gateway Time-out.');
-        return;
+        // Final failure, throw to fail the test
+        throw new Error('Sync Listings took longer than 3 minutes, error may have occurred');
       }
     }
   }

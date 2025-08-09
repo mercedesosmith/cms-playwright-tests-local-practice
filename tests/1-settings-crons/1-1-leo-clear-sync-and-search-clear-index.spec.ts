@@ -26,7 +26,7 @@ test('Verifies clear and sync functions for LEO components in Settings',
 
   // Click "Sync Coupons" link, and wait for the sync output element to be present
   await page.locator('xpath=//a[contains(text(),"Sync Coupons")]').click();
-  await page.waitForSelector('css=pre');
+  await page.getByText('errors No Updates').waitFor();
 
   /*-----SYNC DTN ADS-----*/
   // Use left nav to go to SETTINGS > DTN > Sync Ads
@@ -36,7 +36,7 @@ test('Verifies clear and sync functions for LEO components in Settings',
 
   // Click the "Sync Ads" link and wait for the sync output element to be present
   await page.locator('xpath=//a[contains(text(),"Sync Ads")]').click();
-  await page.waitForSelector('css=pre');
+  await page.getByText('"message": "GAM Sync Complete').waitFor();
 
   /*-----CLEAR / SYNC EVENTS-----*/
   // Use left nav to go to SETTINGS > Events > Clear Events
@@ -59,7 +59,7 @@ test('Verifies clear and sync functions for LEO components in Settings',
 
   // Click the "Sync Events" link and wait for the sync output element to be present
   await page.locator('xpath=//a[contains(text(),"Sync Events")]').click();
-  await page.waitForSelector('css=pre');
+  await page.getByText('errors No Updates').waitFor();
 
   /*-----CLEAR / SYNC LISTINGS-----*/
   // Use left nav to go to SETTINGS > Listings > Clear Listings
@@ -71,11 +71,47 @@ test('Verifies clear and sync functions for LEO components in Settings',
   await page.locator('xpath=//a[contains(text(),"Clear Listings")]').click();
   await expect(page.locator('css=.navRender')).toHaveText('Listings have been cleared');
 
-  // Use left nav to go to SETTINGS > Listings > Sync Listings
-  // await page.locator('css=.primaryNav > .item:nth-child(6)').click();
-  // await page.locator('css=.active > .items > .item:nth-child(9)').click();
+  // Use function in '../../helpers/common-helpers' to click the "Sync Listings" link and handle retry logic
+  // NOTE: THIS FUNCTION ITSELF MAY TAKE UP TO 3 MINUTES TO RUN (EXPECTED) 
+  await syncListingsWithRetry(page);
+});
 
-// Click the "Sync Listings" link and handle retry logic
-await syncListingsWithRetry(page);
+// Added Search Clear/Index test to this same test file to prevent problems running suite with multiple workers
+test('Clears and indexes search',
+  {
+      tag: '@smoke'
+  }, async ({ page, baseURL }) => {
 
+  // Navigate directly to the home page using the baseURL and wait for "Tasks" heading to be visible
+  await page.goto(baseURL, { waitUntil: 'networkidle' });
+  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
+  await expect(page.locator('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3')).toHaveText('Tasks');
+
+  // Use left nav to go to SETTINGS > Search > Clear Index
+  await page.locator('css=.fa-wrench').click();
+  await page.locator('css=.items:nth-child(2) > .item:nth-child(14)').click();
+  await expect(page.locator('css=.active > .titleSection > h2')).toHaveText('Search');
+  await page.locator('xpath=//a[contains(text(),"Clear Index")]').click();
+  // await page.waitForTimeout(30000);
+
+  // Wait for the element containing preformatted text to be present
+  await page.waitForSelector('css=pre', { state: 'visible' });
+
+  // Use left nav to go to SETTINGS > Search > Index
+  await page.locator('css=.primaryNav > .item:nth-child(6)').click();
+  await page.locator('css=.items:nth-child(2) > .item:nth-child(14)').click();
+  await page.locator('xpath=(//a[contains(text(),"Index")])[4]').click();
+  await page.waitForTimeout(30000);
+
+  // Wait for the element containing preformatted text to be present again
+  await expect(page.getByRole('heading', { name: 'Summary' })).toBeVisible();
+
+  // Use left nav to go to SETTINGS > Search > Index again
+  await page.locator('css=.primaryNav > .item:nth-child(6)').click();
+  await page.locator('css=.items:nth-child(2) > .item:nth-child(14)').click();
+  await page.locator('xpath=(//a[contains(text(),"Index")])[4]').click();
+  await page.waitForTimeout(10000);
+
+  // Wait for the element containing preformatted text to be present again
+  await expect(page.getByRole('heading', { name: 'Summary' })).toBeVisible();
 });
