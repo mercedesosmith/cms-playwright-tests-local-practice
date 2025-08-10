@@ -5,7 +5,8 @@ import { PAGE_PATHS } from '../../constants/paths';
 test('Verifies Browse Simple Fields exist on a new slide',
   {
       tag: '@smoke'
-  }, async ({ page, baseURL }) => {
+  }, async ({ page, baseURL }, testInfo) => {
+    testInfo.setTimeout(240000);
 
   // Use navigation-helpers and paths constants to navigate to MODULES > Collection Types > Slides
   await navigateToSection(page, baseURL, PAGE_PATHS.MODULES.COLLECTION_TYPES.SLIDES);

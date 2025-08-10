@@ -19,7 +19,7 @@ export default defineConfig({
   fullyParallel: false,
   // forbidOnly: !!process.env.CI,
   retries: 1,
-  workers: 3, //process.env.CI ? 1 : undefined
+  workers: 1, //process.env.CI ? 1 : undefined
   reporter: 'html',
   timeout: 180000, 
   use: {

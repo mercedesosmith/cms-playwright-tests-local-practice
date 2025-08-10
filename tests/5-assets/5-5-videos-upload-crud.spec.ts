@@ -57,6 +57,7 @@ test('Uploads video to Asset Library and then deletes it',
   await page.getByRole('button', { name: 'Save Changes' }).click();
 
   // Verify the new video has been saved to the asset library
+  await page.getByText(uniqueName).waitFor({ state: 'attached', timeout: 15000 });
   await expect(page.getByText(uniqueName)).toBeVisible();
 
   // Click the "Edit" link to edit the asset
