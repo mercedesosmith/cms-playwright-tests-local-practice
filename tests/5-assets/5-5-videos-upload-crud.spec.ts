@@ -50,14 +50,16 @@ test('Uploads video to Asset Library and then deletes it',
   // Wait for the video to be visible, indicating the file upload was successful
   await page.locator('#imageThumb').waitFor({ state: 'visible' });
 
-  // Verify the video is visible
+  // Verify Video File field is populated
   await expect(page.locator('#imageThumb')).toBeVisible();
+
+  // Verify Thumbnail is populated
+  await expect(page.getByRole('img').nth(2)).toBeVisible();
 
   // Click the "Save Changes" button to save the new video asset
   await page.getByRole('button', { name: 'Save Changes' }).click();
 
   // Verify the new video has been saved to the asset library
-  await page.getByText(uniqueName).waitFor({ state: 'attached', timeout: 15000 });
   await expect(page.getByText(uniqueName)).toBeVisible();
 
   // Click the "Edit" link to edit the asset

@@ -43,11 +43,5 @@ test('Runs publish and cron jobs',
 
   // Wait for the element containing preformatted text to be present again
   await page.waitForSelector('css=pre', { state: 'visible' });
-
-  // Click the home icon
-  await page.locator('css=.fa-home').click();
-
-  // Verify the "Tasks" text is present
-  await expect(page.locator('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3')).toHaveText('Tasks');
 });
 

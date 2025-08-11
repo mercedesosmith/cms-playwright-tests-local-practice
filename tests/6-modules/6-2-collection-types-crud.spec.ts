@@ -88,7 +88,4 @@ test('Verifies Browse Simple Fields exist on a new slide',
   
   //Verifies slide has been deleted
   await expect(page.locator('text=BSF Slide Edit, BSF Slide')).toHaveCount(0);
-
-  // Use navigation-helpers and paths constants to navigate to HOME
-  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

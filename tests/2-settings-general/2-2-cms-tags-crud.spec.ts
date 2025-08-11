@@ -73,7 +73,4 @@ test('Creates new CMS tag, adds to nav item, verifies it is applied and then del
 
   // Verify the tag is no longer present
   await expect(page.locator('css=.bodyRow:nth-child(1) > td:nth-child(2) > .cellWrapper')).not.toHaveText('00-automation tag - edit');
-
-  // Use navigation-helpers and paths constants to navigate to HOME
-  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

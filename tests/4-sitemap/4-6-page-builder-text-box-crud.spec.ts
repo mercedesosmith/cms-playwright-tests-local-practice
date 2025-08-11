@@ -71,7 +71,4 @@ test('Adds text box widget to pageBuilder',
 
   // Click the "Save Draft" button
   await page.locator('button[data-name="save"]').click();
-
-  // Click the home icon
-  await page.locator('css=.fa-home').click();
 });

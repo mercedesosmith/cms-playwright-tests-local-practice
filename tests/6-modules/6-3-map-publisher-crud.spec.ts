@@ -112,7 +112,4 @@ test('Tests Map Pubiliser by creating and deleting a map',
   // Verifies Automation Map no longer exists
   await expect(page.getByRole('link', { name: 'Automation Map' })).not.toBeVisible();
   await expect(page.getByText('Automation Map', { exact: true })).not.toBeVisible();
-
-  // Use navigation-helpers and paths constants to navigate to HOME
-  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

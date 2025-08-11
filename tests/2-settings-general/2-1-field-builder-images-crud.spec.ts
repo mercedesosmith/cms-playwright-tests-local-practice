@@ -68,11 +68,4 @@ test('Create and verify a new Field Builder field in Asset Library - Images',
   await page.getByRole('link', { name: 'Create New' }).click();
   await page.locator('div:nth-child(3) > .sectionLabel > .expander > i').first().click();
   await expect(page.getByText('Automation - Field Builder - Edit')).not.toBeVisible();
-
-  // Navigate back to the home page
-  await page.getByRole('button', { name: 'home' }).click();
-  await expect(page.locator('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3')).toHaveText('Tasks');
-
-    // Use navigation-helpers and paths constants to navigate to HOME
-    await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

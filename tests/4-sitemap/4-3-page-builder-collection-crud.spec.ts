@@ -61,7 +61,4 @@ test('Adds listings feed collection to pageBuilder',
     console.log(`Dialog message: ${dialog.message()}`); // Log the dialog message
     await dialog.accept(); // Click "OK" to accept the dialog
   });
-
-  // Use navigation-helpers and paths constants to navigate to HOME
-  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

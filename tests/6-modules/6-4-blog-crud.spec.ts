@@ -104,7 +104,4 @@ test('Verifies Blog function by creating, updating, and deleting',
   await page.bringToFront();
   await page.locator('xpath=//body/div[1]/div[3]/div/div[4]/div[2]/table/tbody/tr[1]/td[1]/div/div/div[1]/a[3]').click();
   await page.getByRole('button', { name: 'OK' }).click();
-
-  // Use navigation-helpers and paths constants to navigate to HOME
-  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

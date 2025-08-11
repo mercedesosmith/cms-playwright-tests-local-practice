@@ -15,7 +15,7 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').fill('Automation_image');
   await page.getByRole('button', { name: 'Filter' }).click();
 
-  //View current asset usage 
+  // View current asset usage 
   await page.getByRole('link', { name: '' }).click();
   await page.getByRole('link', { name: 'Where is this used?' }).click();
   // Only click if the text exists to avoid errors
@@ -30,7 +30,7 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   await navigateToSection(page, baseURL, PAGE_PATHS.MODULES.COLLECTION_TYPES.SLIDES);
   await page.getByRole('heading', { name: 'Collection Type: Slides' }).click();
 
-  //Verify Automation Image Slide does not exist
+  // Verify Automation Image Slide does not exist
     const textExists = await page.getByText('Automation Image - Slide', { exact: true }).isVisible().catch(() => false);
 
   if (textExists) {
@@ -38,7 +38,7 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   }
   
 
-  //Create new slide using "Automation_image"
+  // Create new slide using "Automation_image"
   await page.getByRole('link', { name: 'Create New' }).click();
   await page.locator('input[name="title"]').fill('Automation Image - Slide');
   await page.getByRole('button', { name: 'images' }).click();
@@ -50,13 +50,13 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   await page.locator('select[name="content_owner"]').selectOption('default');
   await page.getByRole('button', { name: 'Save Changes' }).click();
 
-  //Verify slide created
+  // Verify slide created
   await expect(page.getByText('Automation Image - Slide')).toBeVisible();
 
-  //Nav back to Home
+  // Nav back to Home
   await page.getByRole('button', { name: ' home' }).click();
 
-  //Clear reporting
+  // Clear reporting
   await page.getByRole('button', { name: ' settings' }).click();
   await page.getByRole('button', { name: 'Reporting ' }).click();
   await page.getByRole('link', { name: 'Relationships - Clear' }).click();
@@ -64,7 +64,7 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   await page.getByRole('button', { name: ' settings' }).click();
   await page.getByRole('button', { name: 'Reporting ' }).click();
 
-  //Re-index reporting 
+  // Re-index reporting 
   await page.getByRole('link', { name: 'Relationships - Index (Full)' }).click();
   await page.getByText('[ { "model": "').click();
 
@@ -90,7 +90,7 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').click();
   await page.getByRole('button', { name: ' settings' }).click();
 
-  //Clear reporting
+  // Clear reporting
   await page.getByRole('button', { name: 'Reporting ' }).click();
   await page.getByRole('link', { name: 'Relationships - Clear' }).click();
   await expect(page.getByText('deletedCount')).toBeVisible();

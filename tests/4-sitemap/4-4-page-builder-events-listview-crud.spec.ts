@@ -59,7 +59,4 @@ page.on('dialog', async (dialog) => {
 console.log(`Dialog message: ${dialog.message()}`); // Log the dialog message
 await dialog.accept(); // Click "OK" to accept the dialog
 });
-
-// Navigate back to the Home page
-await page.getByRole('button', { name: 'home' }).click();
 });

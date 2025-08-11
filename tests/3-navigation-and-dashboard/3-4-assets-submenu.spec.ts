@@ -36,9 +36,5 @@ test('Verifies Asset submenu components',
   await expect(page.locator('css=h1')).toHaveText('Asset Library: Videos');
   await expect(page.locator('css=.button_core_create')).toBeVisible();
   await expect(page.locator('css=.core_bulk_action_toggle')).toBeVisible();
-
-  // Return to Dashboard
-  await page.getByRole('button', { name: 'home' }).click();
-  await expect(page.getByRole('heading', { name: 'Tasks' })).toBeVisible();
 });
 

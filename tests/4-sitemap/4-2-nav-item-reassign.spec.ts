@@ -147,7 +147,4 @@ test('Verifies nav item can be cloned, edited, and reassigned to another section
 
   //Verify navItem no longer exists in Microsites
   await expect(page.getByText('Automation-new-nav-item-edit-edit', { exact: true })).not.toBeVisible();
-
-  //Use navigation-helpers and paths constants to navigate to HOME
-  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });

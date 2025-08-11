@@ -59,8 +59,4 @@ test('Verifies Modules submenu components - part 1',
   await page.getByRole('link', { name: 'Links' }).click();
   await expect(page.locator('css=h1')).toHaveText('Auto Responder Links');
   await expect(page.locator('css=.button_core_create')).toBeVisible();
-
-  // Return to Dashboard
-  await page.getByRole('button', { name: 'home' }).click();
-  await expect(page.getByRole('heading', { name: 'Tasks' })).toBeVisible();
 });

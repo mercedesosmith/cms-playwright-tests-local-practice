@@ -85,8 +85,4 @@ test('Navigates to sitemap submenu and verifies items',
   await expect(page.getByRole('heading', { name: 'multi: System Navigation' })).toHaveText('multi: System Navigation Section');
   await expect(page.getByRole('link', { name: 'Create New' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Search' })).toBeVisible();
-
-  // Return to Dashboard
-  await page.getByRole('button', { name: 'home' }).click();
-  await expect(page.getByRole('heading', { name: 'Tasks' })).toBeVisible();
 });

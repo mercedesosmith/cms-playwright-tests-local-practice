@@ -68,8 +68,5 @@ test('Verifies Cloudinary login and DAM functionality',
 
   // Wait for "Upload" button inside the iframe
   await expect(frame.locator('[data-test="upload-btn"]')).toBeVisible();
-
-  // Use navigation-helpers and paths constants to navigate to HOME
-  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
 });
 

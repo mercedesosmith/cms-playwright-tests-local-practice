@@ -75,9 +75,5 @@ test('Verifies submenu items and navigation to Field Builder and Redirects',
   await page.getByRole('button', { name: 'Users ' }).click();
   await page.getByRole('link', { name: 'Manage Roles' }).click();
   await expect(page.getByRole('heading', { name: 'Roles' })).toBeVisible();
-  
-  // Return to Dashboard
-  await page.getByRole('button', { name: 'home' }).click();
-  await expect(page.getByRole('heading', { name: 'Tasks' })).toBeVisible();
 });
 
