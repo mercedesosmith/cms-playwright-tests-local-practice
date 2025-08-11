@@ -1,19 +1,16 @@
 import { test, expect } from '../../fixtures/custom-test';
+import { navigateToSection } from '../../helpers/navigation-helpers';
+import { PAGE_PATHS } from '../../constants/paths';
 
 test('Reports asset usage, creates a slide using the asset and rechecks usage',
   {
       tag: '@smoke'
   }, async ({ page, baseURL }) => {
 
-  // Navigate directly to the home page using the baseURL
-  await page.goto(baseURL, { waitUntil: 'networkidle' });
+  // Use navigation-helpers and paths constants to navigate to ASSETS > Images
+  await navigateToSection(page, baseURL, PAGE_PATHS.ASSET_LIBRARY.IMAGES);
 
-  // Wait for the home page to load and the "Tasks" heading to be visible
-  await page.waitForSelector('xpath=//div[@id="sv-cms-dashboard"]/div/div/div/div/div/h3', { state: 'visible' });
-
-  //Navigate to Image assets
-  await page.getByRole('button', { name: ' assets' }).click();
-  await page.getByRole('link', { name: 'Images' }).click();
+  // Use filters to locate "Automation_image"
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').click();
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').fill('Automation_image');
   await page.getByRole('button', { name: 'Filter' }).click();
@@ -29,10 +26,8 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
     await page.getByRole('link', { name: 'Back' }).click();
   }
 
-  //Navigate to Slides
-  await page.getByRole('button', { name: ' modules' }).click();
-  await page.getByRole('button', { name: 'Collection Types ' }).click();
-  await page.getByRole('link', { name: 'Slides', exact: true }).click();
+  // Use navigation-helpers and paths constants to navigate to MODULES > Collection Types > Slides
+  await navigateToSection(page, baseURL, PAGE_PATHS.MODULES.COLLECTION_TYPES.SLIDES);
   await page.getByRole('heading', { name: 'Collection Type: Slides' }).click();
 
   //Verify Automation Image Slide does not exist
@@ -73,22 +68,21 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   await page.getByRole('link', { name: 'Relationships - Index (Full)' }).click();
   await page.getByText('[ { "model": "').click();
 
-  //Navigate to Image assets 
-  await page.getByRole('button', { name: ' assets' }).click();
-  await page.getByRole('link', { name: 'Images' }).click();
+  // Use navigation-helpers and paths constants to navigate to ASSETS > Images
+  await navigateToSection(page, baseURL, PAGE_PATHS.ASSET_LIBRARY.IMAGES);
 
-  //Search for "Automation_image" in the Image assets
+  // Search for "Automation_image" in the Image assets
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').click();
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').fill('Automation_image');
   await page.getByRole('button', { name: 'Filter' }).click();
 
-  //View "where is this used" for "Automation_image"
+  // View "where is this used" for "Automation_image"
   await page.getByRole('link', { name: '' }).click();
   await page.getByRole('link', { name: 'Where is this used?' }).click();
   await page.getByRole('link', { name: 'Collection Type - Slides' }).click();
   await page.getByText('Automation Image - Slide').click();
 
-  //Delete the slide
+  // Delete the slide
   await page.getByRole('link', { name: '' }).click();
   await page.getByRole('button', { name: 'OK' }).click();
   await page.getByRole('button', { name: ' assets' }).click();
@@ -101,15 +95,16 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   await page.getByRole('link', { name: 'Relationships - Clear' }).click();
   await expect(page.getByText('deletedCount')).toBeVisible();
 
-  //Re-index reporting
+  // Re-index reporting
   await page.getByRole('button', { name: ' settings' }).click();
   await page.getByRole('button', { name: 'Reporting ' }).click();
   await page.getByRole('link', { name: 'Relationships - Index (Full)' }).click();
   await page.getByText('[ { "model": "').click();
 
-  // Navigate to Image assets and search for "Automation_image"
-  await page.getByRole('button', { name: ' assets' }).click();
-  await page.getByRole('link', { name: 'Images' }).click();
+  // Use navigation-helpers and paths constants to navigate to ASSETS > Images
+  await navigateToSection(page, baseURL, PAGE_PATHS.ASSET_LIBRARY.IMAGES);
+
+  // Use filters to locate "Automation_image"
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').click();
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').fill('Automation_image');
   await page.getByRole('button', { name: 'Filter' }).click();
@@ -118,8 +113,5 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   await page.getByRole('link', { name: '' }).click();
   await page.getByRole('link', { name: 'Where is this used?' }).click();
   await page.getByText('There have been no items').click();
-  await page.getByRole('button', { name: ' home' }).click();
-
-  // Navigate back to home
   await page.getByRole('button', { name: ' home' }).click();
 });

@@ -25,7 +25,7 @@ export default defineConfig({
   use: {
     headless: false,
     launchOptions: {
-      slowMo: 1500,
+      slowMo: 1000,
     },
   },
   globalSetup: './fixtures/global-setup.ts', // Add global setup file

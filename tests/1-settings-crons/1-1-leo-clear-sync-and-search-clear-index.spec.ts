@@ -76,6 +76,7 @@ test('Verifies clear and sync functions for LEO components in Settings',
   await syncListingsWithRetry(page);
 });
 
+  /*-----CLEAR / INDEX SEARCH-----*/
 // Added Search Clear/Index test to this same test file to prevent problems running suite with multiple workers
 test('Clears and indexes search',
   {
