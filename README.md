@@ -11,7 +11,7 @@ Follow the steps below once you've completed the prerequsites
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/mercedesosmith/cms-playwright-tests.git
+git clone https://github.com/simpleviewinc/cms-playwright-tests.git
 cd C:\Users\YOUR_NAME\cms-playwright-tests
 ```
 
@@ -89,4 +89,5 @@ Launch VS Code and install "Playwright Test for VSCode" extension from VS Code M
   4. Run one of the following in each CMD window
        a. sv startClient rc local
        b. sv startClient rc-auto local
+
   5. Run VS Code tests
