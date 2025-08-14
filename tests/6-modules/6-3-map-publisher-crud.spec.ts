@@ -10,17 +10,20 @@ test('Tests Map Pubiliser by creating and deleting a map',
   // Use navigation-helpers and paths constants to navigate to MODULES > Map Publisher > Maps
   await navigateToSection(page, baseURL, PAGE_PATHS.MODULES.MAP_PUBLISHER.MAP);
 
-  // Check if "Automation Map" exists as a link or plain text
-  const linkExists = await page.getByRole('link', { name: 'Automation Map' }).isVisible().catch(() => false);
-  const textExists = await page.getByText('Automation Map', { exact: true }).isVisible().catch(() => false);
+  // // Check if "Automation Map" exists as a link or plain text
+  // const linkExists = await page.getByRole('link', { name: 'Automation Map' }).isVisible().catch(() => false);
+  // const textExists = await page.getByText('Automation Map', { exact: true }).isVisible().catch(() => false);
 
-  if (linkExists || textExists) {
-    throw new Error('Automation Map exists in Title column.  Please clear data before running again.');
-  }
+  // if (linkExists || textExists) {
+  //   throw new Error('Automation Map exists in Title column.  Please clear data before running again.');
+  // }
 
   // Creating a new map
   await page.getByRole('link', { name: 'Create New' }).click();
-  await page.locator('input[name="title"]').fill('Automation Map');
+  // Generate a unique name
+  const timestamp = new Date().toLocaleString('en-US', { hour12: true });
+  const uniqueName = `Automation - Map ${timestamp}`;
+  await page.locator('input[name="title"]').fill(uniqueName);
   await page.getByRole('button', { name: 'Save Changes' }).click();
 
   // Adding a marker group
@@ -97,16 +100,16 @@ test('Tests Map Pubiliser by creating and deleting a map',
   await page.locator('iframe[name="previewFrame"]').contentFrame().getByRole('button', { name: 'Hide Details' }).click();
 
   // Verify map title exists in Map Builder preview
-  await page.locator('iframe[name="previewFrame"]').contentFrame().getByText('Automation Map').nth(1).click();
+  await page.locator('iframe[name="previewFrame"]').contentFrame().getByText(uniqueName).nth(1).click();
 
   // Publishes map
   await page.getByRole('button', { name: 'Publish' }).click();  
 
   // Verifies Automation Map exists in Maps
-  await expect(page.getByRole('link', { name: 'Automation Map' })).toBeVisible();
+  await expect(page.getByRole('link', { name: uniqueName })).toBeVisible();
 
   // Deletes Automation Map
-  await page.getByRole('row', { name: 'Automation Map' }).getByRole('link').nth(2).click();
+  await page.getByRole('row', { name: uniqueName }).getByRole('link').nth(2).click();
   await page.getByRole('button', { name: 'OK' }).click();
 
   // Verifies Automation Map no longer exists

@@ -30,17 +30,19 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   await navigateToSection(page, baseURL, PAGE_PATHS.MODULES.COLLECTION_TYPES.SLIDES);
   await page.getByRole('heading', { name: 'Collection Type: Slides' }).click();
 
-  // Verify Automation Image Slide does not exist
-    const textExists = await page.getByText('Automation Image - Slide', { exact: true }).isVisible().catch(() => false);
+  // // Verify Automation Image Slide does not exist
+  //   const textExists = await page.getByText('Automation Image - Slide', { exact: true }).isVisible().catch(() => false);
 
-  if (textExists) {
-    throw new Error('Automation Image - Slide.  Please clear data before running again.');
-  }
-  
+  // if (textExists) {
+  //   throw new Error('Automation Image - Slide.  Please clear data before running again.');
+  // }
 
   // Create new slide using "Automation_image"
   await page.getByRole('link', { name: 'Create New' }).click();
-  await page.locator('input[name="title"]').fill('Automation Image - Slide');
+  // Generate a unique name by appending a readable timestamp
+  const timestamp = new Date().toLocaleString('en-US', { hour12: true });
+  const uniqueName = `Automation - Slide ${timestamp}`;
+  await page.locator('input[name="title"]').fill(uniqueName);
   await page.getByRole('button', { name: 'images' }).click();
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').click();
   await page.locator('form').filter({ hasText: 'Keyword Asset Exists? Drag/' }).locator('input[name="keyword"]').fill('Automation_image');
@@ -51,7 +53,7 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   await page.getByRole('button', { name: 'Save Changes' }).click();
 
   // Verify slide created
-  await expect(page.getByText('Automation Image - Slide')).toBeVisible();
+  await expect(page.getByText(uniqueName)).toBeVisible();
 
   // Nav back to Home
   await page.getByRole('button', { name: ' home' }).click();
@@ -80,7 +82,7 @@ test('Reports asset usage, creates a slide using the asset and rechecks usage',
   await page.getByRole('link', { name: '' }).click();
   await page.getByRole('link', { name: 'Where is this used?' }).click();
   await page.getByRole('link', { name: 'Collection Type - Slides' }).click();
-  await page.getByText('Automation Image - Slide').click();
+  await page.getByText(uniqueName).click();
 
   // Delete the slide
   await page.getByRole('link', { name: '' }).click();

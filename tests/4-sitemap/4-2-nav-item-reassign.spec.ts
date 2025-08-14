@@ -10,13 +10,15 @@ test('Verifies nav item can be cloned, edited, and reassigned to another section
   //Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Main Navigation
   await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_MAIN);
 
-  //Verify navItem does not already exist
-  await expect(page.getByText('Automation-new-nav-item', { exact: true })).not.toBeVisible();
+  // //Verify navItem does not already exist
+  // await expect(page.getByText('Automation-new-nav-item', { exact: true })).not.toBeVisible();
 
   //Create new nav item 
   await page.getByRole('link', { name: 'Create New' }).click();
-  await page.locator('input[name="title"]').fill('Automation-new-nav-item');
-  await page.locator('input[name="folder"]').fill('automation-new-nav-item');
+  // Generate a unique nav item name
+  const timestamp = new Date().toLocaleString('en-US', { hour12: true });
+  const uniqueName = `Automation - Reassign Nav Item ${timestamp}`;
+  await page.locator('input[name="title"]').type(uniqueName);
   await page.locator('select[name="content_owner"]').selectOption('default');
   await page.getByRole('button', { name: 'Save Changes' }).click();
 
@@ -64,7 +66,15 @@ test('Verifies nav item can be cloned, edited, and reassigned to another section
 
   //Nav to external preview and verify page was created
   const page3Promise = page.waitForEvent('popup');
-  await page.getByRole('link', { name: 'automation-new-nav-item' }).click();
+  
+  // Find the row for the nav item
+  const navItemRow1 = page.locator('tr', { hasText: uniqueName });
+
+  // Extract the text from the third cell's div in the nav item's row to get the folder name
+  const navItemFolder1 = await navItemRow1.locator('td:nth-child(3) > div').textContent();
+  console.log('divText:', navItemFolder1);
+  // Click the folder to go to the front end preview
+  await page.getByRole('link', { name: navItemFolder1 }).click();
   const page3 = await page3Promise;
   await page3.getByRole('heading', { name: 'About Simpleview' }).click();
   await page3.getByRole('heading', { name: 'Automation-slides' }).click();
@@ -84,35 +94,37 @@ test('Verifies nav item can be cloned, edited, and reassigned to another section
   //Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Secondary Navigation
   await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_SECONDARY);
   //Verify navItem does not exist in Secondary navigation
-  await expect(page.getByText('Automation-new-nav-item', { exact: true })).not.toBeVisible();
+  await expect(page.getByText(uniqueName, { exact: true })).not.toBeVisible();
 
   //Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Main Navigation
   await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_MAIN);
+  
   //Edit nav item
-  await page.getByText('Automation-new-nav-item', { exact: true }).click();
-  await page.getByRole('row', { name: '   Automation-new-nav-item' }).getByRole('link').nth(1).click();
+  await page.getByText(uniqueName, { exact: true }).click();
+  await page.getByRole('row', { name: uniqueName }).getByRole('link').nth(1).click();
   await page.locator('input[name="title"]').click();
   await page.locator('input[name="title"]').press('End');
-  await page.locator('input[name="title"]').fill('Automation-new-nav-item-edit');
+  // Append " - Edit" to uniqueName
+  const updatedName = `${uniqueName} - Edit`;
+  await page.locator('input[name="title"]').fill(updatedName);
   await page.getByRole('button', { name: 'Save Changes' }).click();
 
-  //Verify navItem name change
-  await page.getByText('Automation-new-nav-item-edit').click();
+  //Verify nav Item name change
+  await page.getByText(updatedName).click();
 
   //Move navItem to Secondary navigation
-  await page.getByRole('row', { name: '   Automation-new-nav-item' }).getByRole('link').nth(3).click();
+  await page.getByRole('row', { name: updatedName }).getByRole('link').nth(3).click();
   await page.getByRole('link', { name: 'Reassign Item' }).click();
   await page.getByRole('combobox').selectOption('section_secondary');
   await page.getByRole('button', { name: 'Save Changes' }).click();
 
   //Verify navItem does not exist in Main navigation
-  await expect(page.getByText('Automation-new-nav-item-edit', { exact: true })).not.toBeVisible();
-  //await page.getByText('test-cgqa').first().click();
+  await expect(page.getByText(updatedName, { exact: true })).not.toBeVisible();
   
   //Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Secondary Navigation
   await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_SECONDARY);
   //Verify navItem exists in Secondary navigation
-  await page.getByText('Automation-new-nav-item-edit').click();
+  await page.getByText(updatedName).click();
   
   //Move navItem to Mircosites
   await page.getByRole('link', { name: '' }).nth(4).click();
@@ -121,30 +133,37 @@ test('Verifies nav item can be cloned, edited, and reassigned to another section
   await page.getByRole('button', { name: 'Save Changes' }).click();
 
   //Verify navItem does not exist in Secondary navigation
-  await expect(page.getByText('Automation-new-nav-item-edit', { exact: true })).not.toBeVisible();
+  await expect(page.getByText(updatedName, { exact: true })).not.toBeVisible();
 
-  //Verify navItem exists in Microsites  
-  await page.getByText('cross site clone').click();
-  await page.getByRole('button', { name: ' sitemap' }).click();
-  await page.getByRole('button', { name: 'Primary ' }).click();
-  await page.getByRole('link', { name: 'Microsites' }).click();
-  await page.getByText('Automation-new-nav-item-edit').click();
+  //Use navigation-helpers and paths constants to navigate to SITEMAP > Primary > Microsites
+  await navigateToSection(page, baseURL, PAGE_PATHS.SITEMAP.SITE_PRIMARY.SECTION_MICROSITES);
+   //Verify navItem exists in Microsites 
+   await page.getByText(updatedName).click();
 
   //Edit navItem title
   await page.getByRole('link', { name: '' }).nth(3).click();
   await page.locator('input[name="title"]').click();
   //await page.locator('input[name="title"]').press('ArrowRight');
-  await page.locator('input[name="title"]').fill('Automation-new-nav-item-edit-edit');
+  // Update the updated name
+   const updatedUpdatedName = `${updatedName} - Edit`;
+  await page.locator('input[name="title"]').fill(updatedUpdatedName);
   await page.getByRole('button', { name: 'Save Changes' }).click();
 
   //Verify navItem title change
-  await page.getByText('Automation-new-nav-item-edit-edit').click();
+  await page.getByText(updatedUpdatedName).click();
 
-  //Delete navItem
-  await page.getByRole('link', { name: '' }).nth(3).click();
-  await page.getByRole('textbox').fill('automation-new-nav-item');
+  // Find the row for the nav item with the name updated (twice) name
+  const navItemRow2 = page.locator('tr', { hasText: updatedUpdatedName });
+
+  // Extract the text from the third cell's div in the nav item's row to get the folder name
+  const navItemFolder2 = await navItemRow2.locator('td:nth-child(3) > div').textContent();
+  console.log('divText:', navItemFolder2);
+
+  // Delete the nav item: click delete, fill dialog with extracted text, and confirm
+  await page.getByRole('row', { name: updatedUpdatedName }).getByRole('link').nth(2).click();
+  await page.getByRole('textbox').fill(navItemFolder2 ?? '');
   await page.getByRole('button', { name: 'OK' }).click();
 
-  //Verify navItem no longer exists in Microsites
-  await expect(page.getByText('Automation-new-nav-item-edit-edit', { exact: true })).not.toBeVisible();
+  // Confirm the nav item is no longer visible
+  await expect(page.getByText(updatedUpdatedName)).toBeHidden();
 });

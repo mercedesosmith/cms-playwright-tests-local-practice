@@ -19,8 +19,10 @@ test('Navigates to secondary navigation and verifies items',
   // Click the title input field
   await page.locator('input[name="title"]').click();
 
-  // Type "Automation - CGQA - Nav Item" into the title input field
-  await page.locator('input[name="title"]').type('Automation - CGQA - Nav Item');
+  // Generate a unique nav item name
+  const timestamp = new Date().toLocaleString('en-US', { hour12: true });
+  const navItemName = `Automation - Secondary Nav Item ${timestamp}`;
+  await page.locator('input[name="title"]').type(navItemName);
 
   // Click the content owner dropdown
   await page.locator('select[name="content_owner"]').click();
@@ -56,7 +58,7 @@ test('Navigates to secondary navigation and verifies items',
 await page.evaluate(() => {
   const iframe = document.getElementsByClassName('cke_wysiwyg_frame')[0] as HTMLIFrameElement;
   if (iframe.contentDocument) {
-    iframe.contentDocument.body.innerHTML = 'CGQA Secondary Nav Item - Text Box';
+    iframe.contentDocument.body.innerHTML = 'Secondary Nav Item - Text Box';
   }
 });
 
@@ -70,22 +72,22 @@ const iframeContent = await page.evaluate(() => {
   console.log(iframeContent);
   
   // Verify the iframe content is set correctly
-  expect(iframeContent).toContain('CGQA Secondary Nav Item - Text Box'); 
+  expect(iframeContent).toContain('Secondary Nav Item - Text Box'); 
 
   // Click the save button
   await page.locator('xpath=(//button[@type=\'submit\'])[2]').click();
 
-  // Verify the "CGQA Secondary Nav Item - Text Box" text is present in the iframe
-  await expect(page.locator('iframe[name="previewFrame"]').contentFrame().getByText('CGQA Secondary Nav Item -')).toBeVisible();
+  // Verify the "Secondary Nav Item - Text Box" text is present in the iframe
+  await expect(page.locator('iframe[name="previewFrame"]').contentFrame().getByText('Secondary Nav Item - Text Box')).toBeVisible();
 
   // Click the Publish button
   await page.getByRole('button', { name: 'Publish' }).click();
 
-  // Verify the "Automation - CGQA - Nav Item" text is present in the table
-  await expect(page.getByText('Automation - CGQA - Nav Item')).toHaveText('Automation - CGQA - Nav Item');
+  // Verify the nav item is present in the table
+  await expect(page.getByText(navItemName)).toBeVisible();
 
-  // Locate the row containing 'Automation - CGQA - Nav Item'
-  const row = await page.getByRole('row', { name: /Automation - CGQA - Nav Item/ });
+  // Locate the row containing the nav item
+  const row = await page.getByRole('row', { name: navItemName });
 
   // Ensure the row exists before interacting with it
   await expect(row).toBeVisible();
@@ -93,30 +95,24 @@ const iframeContent = await page.evaluate(() => {
   // Click the first link (the Edit Content button) within the located row
   await row.getByRole('link').first().click();
 
-  // Verify the "CGQA Secondary Nav Item - Text Box" text is present in the iframe
-  await expect(page.locator('iframe[name="previewFrame"]').contentFrame().getByText('CGQA Secondary Nav Item -')).toBeVisible();
+  // Verify the "Secondary Nav Item - Text Box" text is present in the iframe
+  await expect(page.locator('iframe[name="previewFrame"]').contentFrame().getByText('Secondary Nav Item - Text Box')).toBeVisible();
 
   // Click the Publish button again
   await page.getByRole('button', { name: 'Publish' }).click();
 
-  // Locate the row containing 'Automation - CGQA - Nav Item'
-  await page.getByRole('row', { name: /Automation - CGQA - Nav Item/ });
+  // Find the row for the nav item
+  const navItemRow = page.locator('tr', { hasText: navItemName });
 
-  // Ensure the row exists before interacting with it
-  await expect(row).toBeVisible();
-  
-  // Click the third link (the delete button) within the located row
-  await row.getByRole('link').nth(2).click();
+  // Extract the text from the third cell's div in the nav item's row to get the folder name
+  const navItemFolder = await navItemRow.locator('td:nth-child(3) > div').textContent();
+  console.log('divText:', navItemFolder);
 
-  // Click the search input field
-  await page.getByRole('textbox').click();
-
-  // Type "automation-cgqa-nav-item" into the search input field
-  await page.getByRole('textbox').fill('automation-cgqa-nav-item');
-
-  // Click the "OK" button
+  // Delete the nav item: click delete, fill dialog with extracted text, and confirm
+  await page.getByRole('row', { name: navItemName }).getByRole('link').nth(2).click();
+  await page.getByRole('textbox').fill(navItemFolder ?? '');
   await page.getByRole('button', { name: 'OK' }).click();
 
-  // Use navigation-helpers and paths constants to navigate to HOME
-  await navigateToSection(page, baseURL, PAGE_PATHS.HOME);
+  // Confirm the nav item is no longer visible
+  await expect(page.getByText(navItemName)).toBeHidden();
 });
