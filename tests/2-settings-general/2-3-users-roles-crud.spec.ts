@@ -1,4 +1,4 @@
-import { test, expect } from '../../fixtures/custom-test';
+import { test, expect, Page } from '@playwright/test';
 import { navigateToSection } from '../../helpers/navigation-helpers';
 import { PAGE_PATHS } from '../../constants/paths';
 

@@ -17,7 +17,7 @@ test('Create and verify a new Field Builder field in Asset Library - Images',
   await page.locator('xpath=(//button[@type=\'submit\'])[2]').click();
 
   // ------------INTENTIONALLY LONG WAIT for Field Builder field to load in the background--------------
-  await page.waitForTimeout(60000); // Pause for 30 seconds
+  await page.waitForTimeout(60000); // Pause for 60 seconds
 
   // Verify the newly created field
   await expect(page.locator('xpath=//tr[3]/td[2]/div')).toHaveText('Automation - Field Builder');
