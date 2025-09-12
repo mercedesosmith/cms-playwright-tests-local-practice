@@ -19,7 +19,7 @@ test('test external website offers @smoke', async ({ page, baseURL }) => {
   await expect(page.getByText('Grid')).toBeVisible();
 
   // Verify the "List" link is present
-  await expect(page.getByText('List')).toBeVisible();
+  await expect(page.getByText('List', { exact: true })).toBeVisible();
 
   // Verify the "Keyword" text is present
   await expect(page.getByText('Keyword')).toHaveText('Keyword');

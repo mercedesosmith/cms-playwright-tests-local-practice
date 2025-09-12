@@ -27,7 +27,7 @@ test('test external website events @smoke', async ({ page, baseURL }) => {
   await expect(page.getByText('Grid')).toBeVisible();
 
   // Verify the "List" link is present
-  await expect(page.getByText('List')).toBeVisible();
+  await expect(page.getByText('List', { exact: true })).toBeVisible();
 
   // Verify the container element is present
   await expect(page.locator('.layout')).toBeVisible();
