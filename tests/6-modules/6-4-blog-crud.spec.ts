@@ -59,17 +59,14 @@ test('Verifies Blog function by creating, updating, and deleting',
   await page.getByRole('link', { name: uniqueName }).click();
   const page2 = await page2Promise;
   await page2.getByRole('heading', { name: uniqueName }).waitFor({ state: 'visible' });
-  await page2.getByRole('heading', { name: uniqueName }).click();
-  await page2.getByText('This is the text box widget').click();
-  await page2.getByRole('link', { name: 'Modules' }).hover();
+  await page2.getByText('This is the text box widget').waitFor({ state: 'visible' });
+  await page2.getByRole('link', { name: 'Modules', exact: true }).hover();
   await page2.getByRole('link', { name: 'Blog' }).click();
   await page2.getByRole('link', { name: uniqueName }).waitFor({ state: 'visible' });
   await page2.getByRole('link', { name: uniqueName }).click();
   await page2.getByRole('heading', { name: uniqueName }).waitFor({ state: 'visible' });
-  await page2.getByRole('heading', { name: uniqueName }).click();
   await page2.getByRole('link', { name: 'Previous Post' }).click();
   await page2.getByRole('link', { name: 'Next Post' }).click();
-  await page2.getByRole('heading', { name: uniqueName }).waitFor({ state: 'visible' });
 
   // Close Tab
   await page2.close();
@@ -77,7 +74,7 @@ test('Verifies Blog function by creating, updating, and deleting',
 
   // Switch back to the original page and perform an edit
   await page.bringToFront();
-  await page.locator('xpath=//body/div[1]/div[3]/div/div[4]/div[2]/table/tbody/tr[1]/td[1]/div/div/div[1]/a[2]').click();
+  await page.getByRole('row', { name: uniqueName }).getByRole('link').nth(1).click();
   await page.locator('input[name="title"]').click();
   // Append " - Edit" to the unique name
   const updatedName = `${uniqueName} - Edit`;
