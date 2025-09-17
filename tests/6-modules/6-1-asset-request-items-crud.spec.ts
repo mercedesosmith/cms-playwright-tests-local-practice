@@ -59,7 +59,7 @@ test('Asset Request Item CRUD',
   await page.locator('input[name="title"]').press('End');
   
   // Append " - Edit" to the unique name
-    const updatedName = `${uniqueName} - Edit`;
+  const updatedName = `${uniqueName} - Edit`;
   await page.locator('input[name="title"]').fill(updatedName);
   await expect(page.locator('select[name="availability"]')).toContainText('Download Now Requires Registration Requires Approval');
   await page.getByRole('button', { name: 'Save Changes' }).click();

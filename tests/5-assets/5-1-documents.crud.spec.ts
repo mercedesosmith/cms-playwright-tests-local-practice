@@ -51,7 +51,7 @@ test('Uploads document to asset library then deletes it',
   await expect(page.getByText(uniqueName)).toBeVisible();
 
   // Click the "Edit" link to edit the asset
-  await page.locator('tr:first-child a.fa-pencil').click();
+  await page.getByRole('row', { name: uniqueName }).getByRole('link').first().click();
 
   // Verify the "Update Asset Library: Document" form loads
   await expect(page.getByRole('heading', { name: 'Update Asset Library: Document' })).toBeVisible();

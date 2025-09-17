@@ -63,7 +63,7 @@ test('Uploads video to Asset Library and then deletes it',
   await expect(page.getByText(uniqueName)).toBeVisible();
 
   // Click the "Edit" link to edit the asset
-  await page.locator('tr:first-child a.fa-pencil').click();
+  await page.getByRole('row', { name: uniqueName }).getByRole('link').first().click();
 
   // Verify the "Update Asset Library: Video" form loads
   await expect(page.getByRole('heading', { name: 'Update Asset Library: Video' })).toBeVisible();
